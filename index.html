@@ -595,10 +595,18 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 @keyframes teamSparkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1.35) rotate(45deg)}70%{opacity:.45;transform:scale(.65) rotate(90deg)}}
 @media(max-width:900px){.team-carousel-track>.team-card{flex-basis:calc((min(100vw - 48px,720px) - 18px)/2)!important}}
 @media(max-width:620px){.team-carousel-track>.team-card{flex-basis:calc(100vw - 42px)!important}.team-sparkle-layer{inset:-14px -8px!important}.team-sparkle:before{height:13px!important}.team-sparkle:after{width:13px!important}}
+
+/* Header-level theme control */
+.nav-theme-toggle{flex:0 0 auto;margin-left:18px;min-width:112px;min-height:42px;border:1px solid #9b7b45;background:rgba(201,169,110,.08);color:#f0d8a8;border-radius:2px;font:600 10px var(--mono);letter-spacing:.08em;cursor:pointer;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;position:relative;z-index:45}
+.nav-theme-toggle:hover{background:#c9a96e22;border-color:#d9b977}
+.nav-theme-toggle .theme-toggle-icon{font-size:18px}
+body[data-theme="light"] .nav-theme-toggle{background:#fffdf8;color:#604a28;border-color:#a58c61}
+@media(max-width:1100px){.nav-theme-toggle{margin-left:auto;margin-right:8px;min-width:100px;min-height:40px}.nav{gap:10px}}
+@media(max-width:620px){.nav-theme-toggle{min-width:42px;width:42px;height:42px;padding:0;margin-left:auto;margin-right:4px}.nav-theme-toggle .theme-toggle-label{display:none}.nav-theme-toggle .theme-toggle-icon{font-size:21px}}
 </style>
 </head>
 <body>
-<header><div class="container nav"><a class="brand" href="#top">KINGS <span>TEAM</span><small>®</small></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a></div></details><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><a class="nav-cta" href="#contact">Start a conversation ↗</a></nav></div></header>
+<header><div class="container nav"><a class="brand" href="#top">KINGS <span>TEAM</span><small>®</small></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a></div></details><a class="nav-cta" href="#contact">Start a conversation ↗</a></nav></div></header>
 <main id="top">
 <section class="cinema" aria-labelledby="cinema-title"><div class="cinema-grid"></div><div class="cinema-content"><div class="cinema-kicker">KINGS TEAM® — DIGITAL COMMERCE / SHOWREEL</div><h1 id="cinema-title">Beyond the <em>storefront.</em></h1><p class="cinema-sub">We bring design, discoverability and digital growth together to create ecommerce experiences built to move businesses forward.</p><div class="cinema-stage" id="cinemaStage"><div class="video-fallback"><div class="vf-orbit"></div><div class="vf-word">EM®</div></div><!-- Add the final Higgsfield MP4 here as assets/kingsmart-showreel.mp4 --></div><div class="cinema-progress"><span></span></div><div class="cinema-controls"><a class="button" href="#live-work">Explore the work ↓</a><button class="video-sound" id="soundToggle" type="button" disabled aria-disabled="true">SHOWREEL VIDEO PENDING</button></div><div class="hero-meta" style="justify-content:center;margin-top:28px"><span>DESIGN</span><span>DISCOVERABILITY</span><span>GROWTH</span></div></div></section>
 <div class="marquee"><div class="container marquee-row"><div class="marquee-label">PLATFORMS & ECOSYSTEMS</div><div class="platforms"><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>WIX</span><span>KLAVIYO</span><span>GOOGLE</span><span>AI SEARCH</span></div></div></div>
@@ -795,27 +803,6 @@ document.querySelectorAll('[data-case-filter]').forEach(button=>button.addEventL
 const industryContent={fashion:['FASHION / APPAREL','Make product discovery feel effortless.','Prioritize collection structure, filters, fit guidance, product imagery, sizing clarity and mobile shopping flow.',['COLLECTION SEO','PRODUCT PAGE UX','MERCHANDISING','RETENTION FLOWS']],beauty:['BEAUTY / PERSONAL CARE','Build confidence before the first purchase.','Clarify ingredients, product benefits, routines, usage guidance, reviews and replenishment journeys without overstating product claims.',['EDUCATIONAL CONTENT','PRODUCT STRUCTURE','TRUST SIGNALS','REPLENISHMENT']],home:['HOME / LIFESTYLE','Help shoppers picture the product in context.','Strengthen category navigation, dimensions, materials, care information, lifestyle imagery and delivery expectations.',['VISUAL MERCHANDISING','PRODUCT CONTENT','CATEGORY SEO','POST-PURCHASE']],electronics:['ELECTRONICS / ACCESSORIES','Make technical decisions easier.','Organize specifications, compatibility, comparison information, warranty details, support content and product feed attributes.',['SPECIFICATION UX','PRODUCT FEEDS','COMPARISON CONTENT','SUPPORT JOURNEYS']]};
 document.querySelectorAll('[data-industry]').forEach(button=>button.addEventListener('click',()=>{const d=industryContent[button.dataset.industry];document.querySelectorAll('[data-industry]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('industry-kicker').textContent=d[0];document.getElementById('industry-title').textContent=d[1];document.getElementById('industry-description').textContent=d[2];document.getElementById('industry-tags').innerHTML=d[3].map(x=>'<span>'+x+'</span>').join('')}));
 const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.getElementById('assistPanel'),assistClose=document.getElementById('assistClose');function setAssist(open){assistPanel.classList.toggle('open',open);assistLaunch.setAttribute('aria-expanded',String(open));if(open)assistPanel.querySelector('button[data-assist]').focus();else assistLaunch.focus()}assistLaunch.addEventListener('click',()=>setAssist(!assistPanel.classList.contains('open')));assistClose.addEventListener('click',()=>setAssist(false));const assistDestinations={traffic:'#expertise',conversion:'#growth-strategy',visibility:'#growth-strategy',retention:'#expertise',speed:'#transformations'};document.querySelectorAll('[data-assist]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.assist;setAssist(false);document.querySelector(assistDestinations[key]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const challenge=key==='traffic'?'traffic':key==='retention'?'retention':key==='speed'?'speed':key;if(['traffic','conversion','visibility','retention','speed'].includes(key)){const tab=document.querySelector('[data-challenge="'+challenge+'"]');if(tab)tab.click()}}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&assistPanel.classList.contains('open'))setAssist(false)});const proofModal=document.getElementById('proofModal'),proofModalTitle=document.getElementById('proofModalTitle'),proofModalText=document.getElementById('proofModalText'),proofModalClose=document.getElementById('proofModalClose');let proofReturnFocus=null;document.querySelectorAll('[data-proof-open]').forEach(button=>button.addEventListener('click',()=>{proofReturnFocus=button;const card=button.closest('.proof-card');proofModalTitle.textContent=card.querySelector('h4').textContent;proofModalText.textContent=card.querySelector('.proof-placeholder').textContent.includes('PERFORMANCE')?'This slot is reserved for an approved store analytics walkthrough. The reporting period, source analytics and client permission will be included when the video is supplied.':'This slot is reserved for an approved client testimonial recording. The client name, role and recording will be added after the original media and publication permission are supplied.';proofModal.classList.add('open');proofModalClose.focus()}));function closeProofModal(){proofModal.classList.remove('open');if(proofReturnFocus)proofReturnFocus.focus()}proofModalClose.addEventListener('click',closeProofModal);proofModal.addEventListener('click',e=>{if(e.target===proofModal)closeProofModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&proofModal.classList.contains('open'))closeProofModal()});
-const themeToggle=document.getElementById('themeToggle');
-function applyTheme(theme){
- const light=theme==='light';
- document.body.dataset.theme=light?'light':'dark';
- themeToggle.setAttribute('aria-pressed',String(light));
- themeToggle.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
- themeToggle.querySelector('.theme-toggle-icon').textContent=light?'☾':'☼';
- themeToggle.querySelector('.theme-toggle-label').textContent=light?'DARK MODE':'LIGHT MODE';
- const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.content=light?'#f3f0e8':'#08090b';
-}
-let savedTheme='dark';
-try{savedTheme=localStorage.getItem('kings-team-theme')||'dark'}catch(e){}
-applyTheme(savedTheme);
-themeToggle.addEventListener('click',()=>{
- const next=document.body.dataset.theme==='light'?'dark':'light';
- applyTheme(next);
- try{localStorage.setItem('kings-team-theme',next)}catch(e){}
-});
-
-
 // Mouse drag support for the expertise rail; touch devices retain native swipe scrolling.
 (function(){
  const rail=document.querySelector('#expertise .services-grid');
@@ -1014,4 +1001,36 @@ themeToggle.addEventListener('click',()=>{
 })();
 </script>
 <!-- Pages deployment workflow artifact naming normalized. -->
+
+<script>
+/* Isolated theme controller: independent of other portfolio scripts. */
+(function(){
+ function initKingsTheme(){
+  var button=document.getElementById('themeToggle');
+  if(!button||button.dataset.themeBound==='yes')return;
+  button.dataset.themeBound='yes';
+  var icon=button.querySelector('.theme-toggle-icon');
+  var label=button.querySelector('.theme-toggle-label');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function apply(theme){
+   var light=theme==='light';
+   document.body.dataset.theme=light?'light':'dark';
+   button.setAttribute('aria-pressed',String(light));
+   button.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+   if(icon)icon.textContent=light?'☾':'☼';
+   if(label)label.textContent=light?'DARK MODE':'LIGHT MODE';
+   if(meta)meta.setAttribute('content',light?'#f3f0e8':'#08090b');
+   try{localStorage.setItem('kings-team-theme',light?'light':'dark')}catch(e){}
+  }
+  var initial='dark';
+  try{initial=localStorage.getItem('kings-team-theme')==='light'?'light':'dark'}catch(e){}
+  apply(initial);
+  button.addEventListener('click',function(){
+   apply(document.body.dataset.theme==='light'?'dark':'light');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initKingsTheme,{once:true});
+ else initKingsTheme();
+})();
+</script>
 </body></html>
