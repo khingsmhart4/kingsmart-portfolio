@@ -910,13 +910,32 @@ themeToggle.addEventListener('click',()=>{
    viewport.addEventListener('pointerup',finish);viewport.addEventListener('pointercancel',finish);
    viewport.addEventListener('click',function(e){if(ignoreClick){e.preventDefault();e.stopPropagation()}},true);
    window.addEventListener('resize',function(){go(Math.min(active,maxIndex()),'auto')});
+   /* Build the sparkle field with inline styles + Web Animations API.
+      This avoids relying on external CSS keyframes or pseudo-element rendering. */
    var layer=root.querySelector('.team-sparkle-layer');
-   if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';layer.setAttribute('aria-hidden','true');root.appendChild(layer)}
+   if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';root.appendChild(layer)}
+   layer.setAttribute('aria-hidden','true');
+   layer.style.cssText='position:absolute!important;inset:-16px -12px!important;z-index:12!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:visible!important;pointer-events:none!important;contain:none!important;';
    layer.replaceChildren();
    for(var n=0;n<48;n++){
-    var star=document.createElement('i');star.className='team-sparkle';
-    star.style.setProperty('--sx',(2+(n*37)%96)+'%');star.style.setProperty('--sy',(3+(n*23)%94)+'%');
-    star.style.setProperty('--sd',(1.5+(n%7)*.4)+'s');star.style.setProperty('--delay',(-n*.27)+'s');layer.appendChild(star);
+    var star=document.createElement('span');
+    var x=3+(n*37)%94,y=4+(n*23)%90;
+    var size=n%4===0?9: n%3===0?6:4;
+    star.className='team-sparkle-live';
+    star.style.cssText='position:absolute!important;left:'+x+'%!important;top:'+y+'%!important;width:'+size+'px!important;height:'+size+'px!important;display:block!important;border-radius:50%!important;background:radial-gradient(circle,#fff9e9 0%,#ffe5a0 35%,rgba(236,190,93,.35) 65%,transparent 100%)!important;box-shadow:0 0 5px 2px rgba(255,220,145,.85),0 0 15px 5px rgba(224,174,75,.5)!important;opacity:1!important;transform:scale(.25)!important;';
+    var duration=1200+(n%7)*310,delay=(n*173)%2600;
+    if(typeof star.animate==='function'){
+     star.animate([{opacity:0,transform:'scale(.15) rotate(0deg)'},{opacity:1,transform:'scale(1.25) rotate(45deg)',offset:.42},{opacity:.55,transform:'scale(.7) rotate(90deg)',offset:.7},{opacity:0,transform:'scale(.15) rotate(135deg)'}],{duration:duration,delay:delay,iterations:Infinity,easing:'ease-in-out'});
+    }else{
+     star.style.opacity='.9';
+    }
+    var ray=document.createElement('span');
+    ray.style.cssText='position:absolute!important;left:50%!important;top:50%!important;width:1px!important;height:'+(size*3.2)+'px!important;transform:translate(-50%,-50%)!important;background:linear-gradient(transparent,#fff2c9,transparent)!important;box-shadow:0 0 4px #f6d58c!important;';
+    star.appendChild(ray);
+    var ray2=document.createElement('span');
+    ray2.style.cssText='position:absolute!important;left:50%!important;top:50%!important;width:'+(size*3.2)+'px!important;height:1px!important;transform:translate(-50%,-50%)!important;background:linear-gradient(90deg,transparent,#fff2c9,transparent)!important;box-shadow:0 0 4px #f6d58c!important;';
+    star.appendChild(ray2);
+    layer.appendChild(star);
    }
    update();start();
   }catch(error){console.error('KINGS TEAM carousel initialization failed:',error)}
