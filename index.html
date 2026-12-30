@@ -727,4 +727,55 @@ if(teamCarousel){
  go(0);
 }
 </script>
+<script>
+(function(){
+ function initTeamProfiles(){
+  var root=document.querySelector('.team-carousel');
+  var modal=document.getElementById('teamProfileModal');
+  if(!root||!modal||modal.dataset.bound==='yes')return;
+  modal.dataset.bound='yes';
+  var content=modal.querySelector('.team-profile-modal-content');
+  var dialog=modal.querySelector('.team-profile-dialog');
+  document.body.appendChild(modal);
+  var returnFocus=null;
+  function open(card){
+   if(!card)return;
+   returnFocus=document.activeElement;
+   var clone=card.cloneNode(true);
+   clone.removeAttribute('role');clone.removeAttribute('tabindex');
+   content.innerHTML='';content.appendChild(clone);
+   modal.classList.add('is-open');
+   modal.setAttribute('aria-hidden','false');
+   modal.style.cssText+=';visibility:visible;opacity:1;pointer-events:auto';
+   dialog.style.transform='translateY(0) scale(1)';
+   dialog.style.opacity='1';
+   document.body.style.overflow='hidden';
+   var close=modal.querySelector('.team-profile-close');
+   if(close)close.focus();
+  }
+  function close(){
+   modal.classList.remove('is-open');
+   modal.setAttribute('aria-hidden','true');
+   modal.style.visibility='hidden';modal.style.opacity='0';modal.style.pointerEvents='none';
+   dialog.style.transform='translateY(35px) scale(.96)';dialog.style.opacity='0';
+   document.body.style.overflow='';
+   content.innerHTML='';
+   if(returnFocus&&returnFocus.focus)returnFocus.focus();
+  }
+  document.addEventListener('click',function(event){
+   var card=event.target.closest&&event.target.closest('.team-carousel-track .team-card');
+   if(card){event.preventDefault();open(card);return;}
+   if(event.target.closest&&event.target.closest('[data-team-close],.team-profile-close'))close();
+  });
+  document.addEventListener('keydown',function(event){
+   if((event.key==='Enter'||event.key===' ')&&event.target.closest&&event.target.closest('.team-carousel-track .team-card')){
+    event.preventDefault();open(event.target.closest('.team-carousel-track .team-card'));
+   }
+   if(event.key==='Escape'&&modal.classList.contains('is-open'))close();
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTeamProfiles);
+ else initTeamProfiles();
+})();
+</script>
 </body></html>
