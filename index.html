@@ -955,16 +955,16 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
  function initTeamProfiles(){
   var track=document.querySelector('.team-carousel-track');
   var modal=document.getElementById('teamProfileModal');
-  if(!track||!modal||modal.dataset.bound==='v3')return;
+  if(!track||!modal||modal.dataset.bound==='v4')return;
   var content=modal.querySelector('.team-profile-modal-content');
   var dialog=modal.querySelector('.team-profile-dialog');
   var closeButton=modal.querySelector('.team-profile-close');
   if(!content||!dialog||!closeButton)return;
-  modal.dataset.bound='v3';
-  document.body.appendChild(modal);
+  modal.dataset.bound='v4';
+  if(modal.parentNode!==document.body)document.body.appendChild(modal);
   var returnFocus=null;
   function open(card){
-   if(!card)return;
+   if(!card||!track.contains(card))return;
    returnFocus=card;
    var photo=card.querySelector('.team-profile-photo');
    var name=card.querySelector('.team-card-info h3');
@@ -989,8 +989,7 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
    modal.style.cssText='position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;padding:12px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;';
    dialog.style.setProperty('transform','translateY(0) scale(1)','important');
    dialog.style.setProperty('opacity','1','important');
-   document.body.style.overflow='hidden';
-   closeButton.focus();
+   document.body.style.overflow='hidden';closeButton.focus();
   }
   function close(){
    if(!modal.classList.contains('is-open'))return;
@@ -999,30 +998,25 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
    document.body.style.overflow='';content.replaceChildren();
    if(returnFocus&&document.contains(returnFocus))returnFocus.focus();
   }
-  /* Bind directly to every real card, avoiding carousel delegation conflicts. */
-  function bindCards(){
-   track.querySelectorAll('.team-card').forEach(function(card){
-    if(card.dataset.profileClickBound==='yes')return;
-    card.dataset.profileClickBound='yes';
-    card.setAttribute('tabindex','0');card.setAttribute('role','button');
-    card.addEventListener('click',function(event){
-     if(event.target.closest('button,a,input,textarea,select'))return;
-     event.preventDefault();event.stopPropagation();open(card);
-    },true);
-    card.addEventListener('keydown',function(event){
-     if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();open(card)}
-    });
-   });
-  }
-  bindCards();
-  /* Rebind if another script replaces/rebuilds carousel card nodes. */
-  if(typeof MutationObserver!=='undefined'){
-   var observer=new MutationObserver(bindCards);
-   observer.observe(track,{childList:true});
-  }
-  closeButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();close()});
-  modal.addEventListener('click',function(event){if(event.target===modal||event.target.closest('[data-team-close]'))close()});
-  document.addEventListener('keydown',function(event){if(event.key==='Escape')close()});
+  /* Capture at document level before carousel swipe handlers can cancel the click. */
+  document.addEventListener('click',function(event){
+   var target=event.target;
+   if(!target||!target.closest)return;
+   var closeTarget=target.closest('[data-team-close],.team-profile-close');
+   if(closeTarget&&modal.contains(closeTarget)){event.preventDefault();event.stopImmediatePropagation();close();return}
+   var card=target.closest('.team-carousel-track .team-card');
+   if(card&&track.contains(card)){
+    if(target.closest('button,a,input,textarea,select'))return;
+    event.preventDefault();event.stopImmediatePropagation();open(card);
+   }
+  },true);
+  document.addEventListener('keydown',function(event){
+   var card=event.target&&event.target.closest?event.target.closest('.team-carousel-track .team-card'):null;
+   if(card&&track.contains(card)&&(event.key==='Enter'||event.key===' ')){
+    event.preventDefault();event.stopImmediatePropagation();open(card);return;
+   }
+   if(event.key==='Escape')close();
+  },true);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTeamProfiles,{once:true});
  else initTeamProfiles();
