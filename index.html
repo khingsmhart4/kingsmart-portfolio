@@ -422,8 +422,8 @@ body[data-theme="light"] .team-card-featured .team-specialty-tags span{backgroun
 .team-carousel-dots{display:flex;align-items:center;gap:8px}
 .team-carousel-dots button{width:7px;height:7px;min-height:7px;padding:0;border:0;border-radius:50%;background:#5a554a}
 .team-carousel-dots button[aria-current="true"]{width:24px;border-radius:8px;background:#c9a96e}
-.team-profile-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
-.team-profile-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.team-profile-modal{position:fixed!important;inset:0!important;z-index:99999!important;display:none!important;place-items:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}.team-profile-modal.is-open{display:grid!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.team-profile-modal.is-open{display:grid!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 .team-profile-backdrop{position:absolute;inset:0;background:#050607d9;backdrop-filter:blur(12px)}
 .team-profile-dialog{position:relative;z-index:1;width:min(100%,980px);max-height:min(88vh,900px);overflow:auto;background:#101214;border:1px solid #b08e53;box-shadow:0 35px 100px #0009;transform:translateY(35px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .team-profile-modal.is-open .team-profile-dialog{transform:translateY(0) scale(1);opacity:1}
@@ -746,6 +746,7 @@ if(teamCarousel){
    clone.removeAttribute('role');clone.removeAttribute('tabindex');
    content.innerHTML='';content.appendChild(clone);
    modal.classList.add('is-open');
+   modal.style.display='grid';
    modal.setAttribute('aria-hidden','false');
    modal.style.cssText+=';visibility:visible;opacity:1;pointer-events:auto';
    dialog.style.transform='translateY(0) scale(1)';
@@ -756,6 +757,7 @@ if(teamCarousel){
   }
   function close(){
    modal.classList.remove('is-open');
+   modal.style.display='none';
    modal.setAttribute('aria-hidden','true');
    modal.style.visibility='hidden';modal.style.opacity='0';modal.style.pointerEvents='none';
    dialog.style.transform='translateY(35px) scale(.96)';dialog.style.opacity='0';
