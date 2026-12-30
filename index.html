@@ -823,46 +823,100 @@ themeToggle.addEventListener('click',()=>{
   const next=root.querySelector('.team-carousel-next');
   if(!viewport||!track||!dots||!prev||!next)return;
   const cards=Array.from(track.children).filter(el=>el.classList.contains('team-card'));
-  if(!cards.length)return;
+  if(cards.length<2)return;
   root.dataset.autoReady='1';
-  let active=0,timer=null,resume=null,paused=false,visible=false;
+  let active=0,timer=null,resumeTimer=null,paused=false,visible=false;
   const perView=()=>innerWidth<=620?1:innerWidth<=900?2:3;
   const max=()=>Math.max(0,cards.length-perView());
-  const go=(index)=>{
-   active=index>max()?0:Math.max(0,index);
-   const card=cards[active];
-   if(card)viewport.scrollTo({left:Math.max(0,card.offsetLeft),behavior:'smooth'});
-   dots.querySelectorAll('button').forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
-   prev.disabled=active===0;next.disabled=active===max();
+  const cardLeft=card=>{
+   const vr=viewport.getBoundingClientRect(),cr=card.getBoundingClientRect();
+   return Math.max(0,viewport.scrollLeft+cr.left-vr.left);
   };
-  const stop=()=>{clearInterval(timer);timer=null};
-  const start=()=>{stop();if(paused||!visible||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>go(active>=max()?0:active+1),4200)};
-  const pause=()=>{paused=true;stop();clearTimeout(resume)};
-  const resumeSoon=()=>{pause();resume=setTimeout(()=>{paused=false;start()},7000)};
+  const updateControls=()=>{
+   dots.querySelectorAll('button').forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+   prev.disabled=active===0;
+   next.disabled=active>=max();
+  };
+  const go=(index,behavior='smooth')=>{
+   active=index>max()?0:Math.max(0,Math.min(index,max()));
+   const card=cards[active];
+   if(card)viewport.scrollTo({left:cardLeft(card),behavior});
+   updateControls();
+  };
+  const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+  const start=()=>{
+   stop();
+   if(paused||!visible||document.hidden)return;
+   timer=setInterval(()=>go(active>=max()?0:active+1),5200);
+  };
+  const pause=()=>{
+   paused=true;stop();
+   if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null}
+  };
+  const resumeSoon=()=>{
+   pause();
+   resumeTimer=setTimeout(()=>{paused=false;start()},6500);
+  };
+  dots.replaceChildren();
   cards.forEach((card,i)=>{
-   const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show team member '+(i+1));
-   dot.addEventListener('click',()=>{go(Math.min(i,max()));resumeSoon()});dots.append(dot);
+   const dot=document.createElement('button');
+   dot.type='button';
+   dot.setAttribute('aria-label','Show team member '+(i+1));
+   dot.addEventListener('click',()=>{go(Math.min(i,max()));resumeSoon()});
+   dots.append(dot);
   });
   prev.addEventListener('click',()=>{go(Math.max(0,active-1));resumeSoon()});
   next.addEventListener('click',()=>{go(active>=max()?0:active+1);resumeSoon()});
+  let scrollFrame=false;
   viewport.addEventListener('scroll',()=>{
-   let nearest=0,dist=Infinity;
-   cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-viewport.scrollLeft);if(d<dist){dist=d;nearest=i}});
-   active=Math.min(nearest,max());
-   dots.querySelectorAll('button').forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
-   prev.disabled=active===0;next.disabled=active===max();
+   if(scrollFrame)return;
+   scrollFrame=true;
+   requestAnimationFrame(()=>{
+    const vr=viewport.getBoundingClientRect();
+    let nearest=0,dist=Infinity;
+    cards.forEach((card,i)=>{
+     const d=Math.abs(card.getBoundingClientRect().left-vr.left);
+     if(d<dist){dist=d;nearest=i}
+    });
+    active=Math.min(nearest,max());
+    updateControls();
+    scrollFrame=false;
+   });
   },{passive:true});
   ['pointerdown','touchstart','wheel','focusin'].forEach(ev=>viewport.addEventListener(ev,resumeSoon,{passive:true}));
   viewport.addEventListener('mouseenter',pause);
   viewport.addEventListener('mouseleave',()=>{paused=false;start()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{paused=false;start()}});
-  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){paused=false;start()}else pause()},{threshold:.08}).observe(root);else{visible=true;start()}
-  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{go(Math.min(active,max()));start()},180)});
+  if('IntersectionObserver'in window){
+   const observer=new IntersectionObserver(entries=>{
+    visible=entries.some(entry=>entry.isIntersecting);
+    if(visible){paused=false;start()}else pause();
+   },{threshold:0.01,rootMargin:'80px 0px'});
+   observer.observe(root);
+  }else{visible=true;start()}
+  let resizeTimer;
+  window.addEventListener('resize',()=>{
+   clearTimeout(resizeTimer);
+   resizeTimer=setTimeout(()=>{go(Math.min(active,max()),'auto');start()},180);
+  });
   let layer=root.querySelector('.team-sparkle-layer');
-  if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';layer.setAttribute('aria-hidden','true');root.append(layer)}
-  if(!layer.children.length)for(let i=0;i<24;i++){const star=document.createElement('i');star.className='team-sparkle';star.style.setProperty('--sx',(3+(i*41)%94)+'%');star.style.setProperty('--sy',(4+(i*29)%90)+'%');star.style.setProperty('--sd',(2.4+(i%6)*.7)+'s');star.style.setProperty('--delay',(-i*.61)+'s');layer.append(star)}
-  go(0);
-  if(!('IntersectionObserver'in window)){visible=true;start()}
+  if(!layer){
+   layer=document.createElement('div');
+   layer.className='team-sparkle-layer';
+   layer.setAttribute('aria-hidden','true');
+   root.append(layer);
+  }
+  layer.replaceChildren();
+  for(let i=0;i<32;i++){
+   const star=document.createElement('i');
+   star.className='team-sparkle';
+   star.style.setProperty('--sx',(3+(i*37)%94)+'%');
+   star.style.setProperty('--sy',(5+(i*23)%88)+'%');
+   star.style.setProperty('--sd',(2.2+(i%7)*.55)+'s');
+   star.style.setProperty('--delay',(-i*.43)+'s');
+   layer.append(star);
+  }
+  go(0,'auto');
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();</script>
