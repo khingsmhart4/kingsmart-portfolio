@@ -816,7 +816,9 @@ themeToggle.addEventListener('click',()=>{
  rail.addEventListener('click',function(e){
   if(moved){e.preventDefault();e.stopPropagation();moved=false;}
  },true);
-})();
+})();</script>
+<script>
+/* Isolated team carousel controller: independent of other page scripts. */
 (function initKingsTeamCarousel(){
  const boot=()=>{
   const root=document.querySelector('.team-carousel');
@@ -918,7 +920,8 @@ themeToggle.addEventListener('click',()=>{
   sizeCards();start();
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();</script>
+})();
+</script>
 <script>
 (function(){
  function initTeamProfiles(){
