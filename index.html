@@ -662,28 +662,68 @@ themeToggle.addEventListener('click',()=>{
 const teamCarousel=document.querySelector('.team-carousel');
 if(teamCarousel){
  const track=teamCarousel.querySelector('.team-carousel-track');
- const cards=[...track.querySelectorAll(':scope > .team-card')];
+ const cards=[...track.querySelectorAll('.team-card')];
  const dots=teamCarousel.querySelector('.team-carousel-dots');
  const prev=teamCarousel.querySelector('.team-carousel-prev');
  const next=teamCarousel.querySelector('.team-carousel-next');
  const modal=document.getElementById('teamProfileModal');
  const modalContent=modal.querySelector('.team-profile-modal-content');
+ const dialog=modal.querySelector('.team-profile-dialog');
+ document.body.appendChild(modal);
  let active=0,lastFocus=null;
  cards.forEach((card,i)=>{
-  const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show team member '+(i+1));dot.addEventListener('click',()=>go(i));dots.append(dot);
+  const dot=document.createElement('button');
+  dot.type='button';dot.setAttribute('aria-label','Show team member '+(i+1));
+  dot.addEventListener('click',()=>go(i));dots.append(dot);
   card.setAttribute('aria-label','View '+(card.querySelector('h3')?.textContent.trim()||'team member')+' profile');
-  card.addEventListener('click',()=>openProfile(card));
-  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProfile(card)}});
  });
- function perView(){return innerWidth<=620?1:innerWidth<=900?2:3}
- function go(n){active=Math.max(0,Math.min(n,Math.max(0,cards.length-perView())));const card=cards[active];track.style.transform='translateX(-'+card.offsetLeft+'px)';[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));prev.disabled=active===0;next.disabled=active>=cards.length-perView()}
- prev.addEventListener('click',()=>go(active-1));next.addEventListener('click',()=>go(active+1));
- function openProfile(card){lastFocus=document.activeElement;const clone=card.cloneNode(true);clone.classList.remove('team-card-featured');clone.removeAttribute('tabindex');clone.removeAttribute('role');clone.querySelector('.team-card-visual')?.classList.add('modal-visual');modalContent.replaceChildren(clone);modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';modal.querySelector('.team-profile-close').focus()}
- function closeProfile(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>modalContent.replaceChildren(),350);lastFocus?.focus()}
+ function perView(){return window.innerWidth<=620?1:window.innerWidth<=900?2:3}
+ function go(n){
+  active=Math.max(0,Math.min(n,Math.max(0,cards.length-perView())));
+  const card=cards[active];
+  track.style.transform='translateX(-'+card.offsetLeft+'px)';
+  [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+  prev.disabled=active===0;next.disabled=active>=cards.length-perView();
+ }
+ prev.addEventListener('click',()=>go(active-1));
+ next.addEventListener('click',()=>go(active+1));
+ function openProfile(card){
+  if(!card)return;
+  lastFocus=document.activeElement;
+  const clone=card.cloneNode(true);
+  clone.classList.remove('team-card-featured');
+  clone.removeAttribute('tabindex');clone.removeAttribute('role');
+  modalContent.replaceChildren(clone);
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden','false');
+  modal.style.visibility='visible';modal.style.opacity='1';modal.style.pointerEvents='auto';
+  dialog.style.transform='translateY(0) scale(1)';dialog.style.opacity='1';
+  document.body.style.overflow='hidden';
+  modal.querySelector('.team-profile-close').focus();
+ }
+ function closeProfile(){
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden','true');
+  modal.style.visibility='hidden';modal.style.opacity='0';modal.style.pointerEvents='none';
+  dialog.style.transform='translateY(35px) scale(.96)';dialog.style.opacity='0';
+  document.body.style.overflow='';
+  modalContent.replaceChildren();
+  if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+ }
+ track.addEventListener('click',e=>{
+  const card=e.target.closest('.team-card');
+  if(card&&track.contains(card))openProfile(card);
+ });
+ track.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest('.team-card')){
+   e.preventDefault();openProfile(e.target.closest('.team-card'));
+  }
+ });
  modal.querySelectorAll('[data-team-close]').forEach(el=>el.addEventListener('click',closeProfile));
  modal.querySelector('.team-profile-close').addEventListener('click',closeProfile);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))closeProfile()});
- let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>go(active),120)});
+ let resizeTimer;
+ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>go(active),120)});
  go(0);
 }
 </script>
