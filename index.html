@@ -562,7 +562,12 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 .team-sparkle:before{width:1px!important;height:18px!important}.team-sparkle:after{width:18px!important;height:1px!important}
 @keyframes teamSparkle{0%,100%{opacity:0;transform:scale(.25) rotate(0)}45%{opacity:.95;transform:scale(1.35) rotate(45deg)}70%{opacity:.25;transform:scale(.65) rotate(90deg)}}
 @media(max-width:620px){.team-sparkle-layer{inset:-12px -8px!important}.team-sparkle:before{height:12px!important}.team-sparkle:after{width:12px!important}}
-@media(prefers-reduced-motion:reduce){.team-sparkle{animation:none!important;opacity:.35!important}}
+/* Keep the gold sparkle visible even when the device requests reduced motion. */
+.team-sparkle-layer{display:block!important;visibility:visible!important;opacity:1!important}
+.team-sparkle{animation:teamSparkle var(--sd,2.5s) ease-in-out var(--delay,0s) infinite!important;opacity:0!important}
+.team-carousel-viewport{touch-action:pan-y!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
+.team-carousel-viewport.is-dragging{cursor:grabbing!important}
+.team-carousel-track>.team-card{user-select:none!important;-webkit-user-select:none!important}
 </style>
 </head>
 <body>
@@ -825,33 +830,30 @@ themeToggle.addEventListener('click',()=>{
   const cards=Array.from(track.children).filter(el=>el.classList.contains('team-card'));
   if(cards.length<2)return;
   root.dataset.autoReady='1';
-  let active=0,timer=null,resumeTimer=null;
+  let active=0,timer=null,resumeTimer=null,drag=null,suppressClick=false;
   const gap=18;
   const perView=()=>innerWidth<=620?1:innerWidth<=900?2:3;
   const max=()=>Math.max(0,cards.length-perView());
-  function sizeCards(){
-   const available=Math.max(240,viewport.clientWidth-4);
-   const width=(available-gap*(perView()-1))/perView();
-   cards.forEach(card=>{card.style.flex='0 0 '+width+'px';card.style.width=width+'px'});
-   go(Math.min(active,max()),false);
-  }
+  const distanceFor=i=>cards[i]?cards[i].offsetLeft:0;
   function update(){
    dots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-current',i===active?'true':'false'));
    prev.disabled=active===0;next.disabled=active>=max();
   }
   function go(index,animate=true){
    active=index>max()?0:Math.max(0,Math.min(index,max()));
-   const distance=cards[active]?cards[active].offsetLeft:0;
    track.style.transition=animate?'transform .65s cubic-bezier(.2,.75,.2,1)':'none';
-   track.style.transform='translate3d(-'+distance+'px,0,0)';
+   track.style.transform='translate3d(-'+distanceFor(active)+'px,0,0)';
    update();
+  }
+  function sizeCards(){
+   const visible=perView(),available=Math.max(240,viewport.clientWidth-4);
+   const width=(available-gap*(visible-1))/visible;
+   cards.forEach(card=>{card.style.flex='0 0 '+width+'px';card.style.width=width+'px'});
+   go(Math.min(active,max()),false);
   }
   function stop(){if(timer){clearInterval(timer);timer=null}}
   function start(){stop();timer=setInterval(()=>go(active>=max()?0:active+1),4500)}
-  function pauseForInteraction(){
-   stop();if(resumeTimer)clearTimeout(resumeTimer);
-   resumeTimer=setTimeout(start,6500);
-  }
+  function pauseForInteraction(){stop();if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(start,6500)}
   dots.replaceChildren();
   cards.forEach((card,i)=>{
    const dot=document.createElement('button');dot.type='button';
@@ -861,8 +863,46 @@ themeToggle.addEventListener('click',()=>{
   });
   prev.addEventListener('click',()=>{go(Math.max(0,active-1));pauseForInteraction()});
   next.addEventListener('click',()=>{go(active>=max()?0:active+1);pauseForInteraction()});
-  viewport.addEventListener('pointerdown',pauseForInteraction,{passive:true});
-  viewport.addEventListener('touchstart',pauseForInteraction,{passive:true});
+  viewport.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   pauseForInteraction();
+   drag={id:e.pointerId,x:e.clientX,base:distanceFor(active),moved:false};
+   viewport.classList.add('is-dragging');
+   try{viewport.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  viewport.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x;
+   if(Math.abs(dx)>7)drag.moved=true;
+   if(drag.moved){
+    track.style.transition='none';
+    const maxDistance=distanceFor(max());
+    const nextDistance=Math.max(0,Math.min(maxDistance,drag.base-dx));
+    track.style.transform='translate3d(-'+nextDistance+'px,0,0)';
+   }
+  });
+  function finishDrag(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   const wasMoved=drag.moved,dx=e.clientX-drag.x;
+   drag=null;viewport.classList.remove('is-dragging');
+   if(wasMoved){
+    suppressClick=true;
+    if(Math.abs(dx)>35)go(Math.max(0,Math.min(max(),active+(dx<0?1:-1))));
+    else{
+     const transform=getComputedStyle(track).transform;
+     let current=0;
+     if(transform&&transform!=='none'){const m=transform.match(/matrix\(([^)]+)\)/);if(m)current=Math.abs(parseFloat(m[1].split(',')[4])||0)}
+     let nearest=0,best=Infinity;
+     cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-current);if(d<best){best=d;nearest=i}});
+     go(nearest);
+    }
+    setTimeout(()=>{suppressClick=false},350);
+   }
+   pauseForInteraction();
+  }
+  viewport.addEventListener('pointerup',finishDrag);
+  viewport.addEventListener('pointercancel',finishDrag);
+  viewport.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation()}},true);
   window.addEventListener('resize',sizeCards);
   let layer=root.querySelector('.team-sparkle-layer');
   if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';layer.setAttribute('aria-hidden','true');root.append(layer)}
