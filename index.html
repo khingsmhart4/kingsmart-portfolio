@@ -953,74 +953,83 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
 <script>
 (function(){
  function initTeamProfiles(){
-  var root=document.querySelector('.team-carousel');
+  var track=document.querySelector('.team-carousel-track');
   var modal=document.getElementById('teamProfileModal');
-  if(!root||!modal||modal.dataset.bound==='yes')return;
-  modal.dataset.bound='yes';
+  if(!track||!modal||modal.dataset.bound==='v2')return;
+  modal.dataset.bound='v2';
   var content=modal.querySelector('.team-profile-modal-content');
   var dialog=modal.querySelector('.team-profile-dialog');
-  document.body.appendChild(modal);
+  var closeButton=modal.querySelector('.team-profile-close');
+  if(!content||!dialog||!closeButton)return;
+  /* Move the fixed dialog outside the clipped team section. */
+  if(modal.parentNode!==document.body)document.body.appendChild(modal);
   var returnFocus=null;
   function open(card){
    if(!card)return;
-   returnFocus=document.activeElement;
+   returnFocus=card;
    var photo=card.querySelector('.team-profile-photo');
    var name=card.querySelector('.team-card-info h3');
    var role=card.querySelector('.team-member-role');
    var bio=card.querySelector('.team-card-info p');
    var tags=card.querySelectorAll('.team-specialty-tags span');
    var label=card.querySelector('.team-card-label');
-   var panel=document.createElement('section');
-   panel.className='team-profile-editorial';
+   var panel=document.createElement('section');panel.className='team-profile-editorial';
    var media=document.createElement('div');media.className='team-profile-editorial-media';
-   if(photo){var image=photo.cloneNode(true);image.removeAttribute('loading');media.appendChild(image);}
+   if(photo){var image=photo.cloneNode(true);image.removeAttribute('loading');image.loading='eager';media.appendChild(image)}
    var stamp=document.createElement('span');stamp.className='team-profile-editorial-stamp';stamp.textContent='KINGS TEAM / SPECIALIST';media.appendChild(stamp);
    var body=document.createElement('div');body.className='team-profile-editorial-body';
-   var heading=document.createElement('h2');heading.id='teamModalName';heading.innerHTML=name?name.innerHTML:'Team specialist';
+   var heading=document.createElement('h2');heading.id='teamModalName';heading.textContent=name?name.textContent.trim():'Team specialist';
    var specialty=document.createElement('div');specialty.className='team-profile-editorial-specialty';specialty.textContent=role?role.textContent.trim():(label?label.textContent.trim():'SPECIALIST');
    body.appendChild(heading);body.appendChild(specialty);
-   if(bio){var description=bio.cloneNode(true);description.className='team-profile-editorial-bio';body.appendChild(description);}
+   if(bio){var description=document.createElement('p');description.className='team-profile-editorial-bio';description.textContent=bio.textContent.trim();body.appendChild(description)}
    var expertiseTitle=document.createElement('h3');expertiseTitle.className='team-profile-editorial-heading';expertiseTitle.textContent='CORE EXPERTISE';body.appendChild(expertiseTitle);
    var expertise=document.createElement('div');expertise.className='team-profile-editorial-expertise';
-   tags.forEach(function(tag){var item=document.createElement('span');item.textContent=tag.textContent.trim();expertise.appendChild(item);});
+   Array.prototype.forEach.call(tags,function(tag){var item=document.createElement('span');item.textContent=tag.textContent.trim();expertise.appendChild(item)});
    body.appendChild(expertise);panel.appendChild(media);panel.appendChild(body);
-   content.innerHTML='';content.appendChild(panel);
-   modal.classList.add('is-open');
-   modal.style.display='grid';
-   modal.setAttribute('aria-hidden','false');
-   modal.style.cssText+=';visibility:visible;opacity:1;pointer-events:auto';
-   dialog.style.transform='translateY(0) scale(1)';
-   dialog.style.opacity='1';
+   content.replaceChildren(panel);
+   modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');
+   modal.style.setProperty('display','grid','important');
+   modal.style.setProperty('visibility','visible','important');
+   modal.style.setProperty('opacity','1','important');
+   modal.style.setProperty('pointer-events','auto','important');
+   dialog.style.transform='translateY(0) scale(1)';dialog.style.opacity='1';
    document.body.style.overflow='hidden';
-   var close=modal.querySelector('.team-profile-close');
-   if(close)close.focus();
+   closeButton.focus();
   }
   function close(){
-   modal.classList.remove('is-open');
-   modal.style.display='none';
-   modal.setAttribute('aria-hidden','true');
-   modal.style.visibility='hidden';modal.style.opacity='0';modal.style.pointerEvents='none';
+   if(!modal.classList.contains('is-open'))return;
+   modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');
+   modal.style.setProperty('display','none','important');
+   modal.style.setProperty('visibility','hidden','important');
+   modal.style.setProperty('opacity','0','important');
+   modal.style.setProperty('pointer-events','none','important');
    dialog.style.transform='translateY(35px) scale(.96)';dialog.style.opacity='0';
-   document.body.style.overflow='';
-   content.innerHTML='';
-   if(returnFocus&&returnFocus.focus)returnFocus.focus();
+   document.body.style.overflow='';content.replaceChildren();
+   if(returnFocus&&document.contains(returnFocus))returnFocus.focus();
   }
-  document.addEventListener('click',function(event){
-   var card=event.target.closest&&event.target.closest('.team-carousel-track .team-card');
-   if(card){event.preventDefault();open(card);return;}
-   if(event.target.closest&&event.target.closest('[data-team-close],.team-profile-close'))close();
+  track.addEventListener('click',function(event){
+   var card=event.target.closest('.team-card');
+   if(!card||!track.contains(card))return;
+   if(event.target.closest('button,a,input,textarea,select'))return;
+   event.preventDefault();open(card);
+  },true);
+  track.addEventListener('keydown',function(event){
+   var card=event.target.closest('.team-card');
+   if(!card||!track.contains(card))return;
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();open(card)}
   });
-  document.addEventListener('keydown',function(event){
-   if((event.key==='Enter'||event.key===' ')&&event.target.closest&&event.target.closest('.team-carousel-track .team-card')){
-    event.preventDefault();open(event.target.closest('.team-carousel-track .team-card'));
-   }
-   if(event.key==='Escape'&&modal.classList.contains('is-open'))close();
+  closeButton.addEventListener('click',close);
+  modal.addEventListener('click',function(event){if(event.target===modal||event.target.closest('[data-team-close]'))close()});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')close()});
+  /* Ensure cards remain discoverable and keyboard-operable. */
+  Array.prototype.forEach.call(track.querySelectorAll('.team-card'),function(card){
+   if(!card.hasAttribute('tabindex'))card.setAttribute('tabindex','0');
+   if(!card.hasAttribute('role'))card.setAttribute('role','button');
   });
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTeamProfiles);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTeamProfiles,{once:true});
  else initTeamProfiles();
-})();
-</script>
+})();</script>
 <!-- Pages deployment workflow artifact naming normalized. -->
 
 <script>
