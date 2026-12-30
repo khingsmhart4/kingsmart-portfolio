@@ -901,21 +901,32 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
     });
    },{passive:true});
    viewport.addEventListener('pointerdown',function(e){
-    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(e.pointerType!=='mouse'||e.button!==0)return;
     pause();
-    if(e.pointerType==='mouse'){drag={x:e.clientX,left:viewport.scrollLeft,id:e.pointerId,moved:false};viewport.classList.add('is-dragging');try{viewport.setPointerCapture(e.pointerId)}catch(err){}}
+    /* Do not capture the pointer on pointerdown: capture retargets a normal
+       click to the viewport and prevents the profile card from receiving it. */
+    drag={x:e.clientX,left:viewport.scrollLeft,id:e.pointerId,moved:false};
+    viewport.classList.add('is-dragging');
    });
-   viewport.addEventListener('pointermove',function(e){
+   window.addEventListener('pointermove',function(e){
     if(!drag||drag.id!==e.pointerId)return;
-    var dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.moved=true;
+    var dx=e.clientX-drag.x;
+    if(Math.abs(dx)>6)drag.moved=true;
     if(drag.moved){viewport.scrollLeft=drag.left-dx;e.preventDefault()}
-   });
+   },{passive:false});
    function finish(e){
     if(!drag||drag.id!==e.pointerId)return;
-    if(drag.moved){ignoreClick=true;var left=viewport.scrollLeft,nearest=0,best=Infinity;cards.forEach(function(card,i){var d=Math.abs(cardLeft(card)-left);if(d<best){best=d;nearest=i}});go(nearest,'smooth');setTimeout(function(){ignoreClick=false},300)}
+    if(drag.moved){
+     ignoreClick=true;
+     var left=viewport.scrollLeft,nearest=0,best=Infinity;
+     cards.forEach(function(card,i){var d=Math.abs(cardLeft(card)-left);if(d<best){best=d;nearest=i}});
+     go(nearest,'smooth');
+     setTimeout(function(){ignoreClick=false},350);
+    }
     drag=null;viewport.classList.remove('is-dragging');pause();
    }
-   viewport.addEventListener('pointerup',finish);viewport.addEventListener('pointercancel',finish);
+   window.addEventListener('pointerup',finish);
+   window.addEventListener('pointercancel',finish);
    viewport.addEventListener('click',function(e){if(ignoreClick){e.preventDefault();e.stopPropagation()}},true);
    window.addEventListener('resize',function(){go(Math.min(active,maxIndex()),'auto')});
    /* Build the sparkle field with inline styles + Web Animations API.
