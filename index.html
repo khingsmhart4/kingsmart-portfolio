@@ -367,6 +367,40 @@ body[data-theme="light"] .proof-modal-card p{color:#62646a}
 .team-specialty-tags span{border:1px solid #514631;padding:5px 7px;color:var(--gold2);font:8px var(--mono);letter-spacing:.06em}
 body[data-theme="light"] .team-alias{color:#896b3d}
 body[data-theme="light"] .team-specialty-tags span{color:#654e2c;border-color:#cfc4b1}
+
+/* Featured specialist profile — editorial two-column treatment */
+.team-grid .team-card-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);align-items:stretch;gap:0;border:1px solid #9b7b45;background:linear-gradient(120deg,#111214,#090a0c);padding:18px;min-height:560px;box-shadow:0 24px 70px #0003}
+.team-grid .team-card-featured:hover{transform:none}
+.team-card-featured .team-card-visual{aspect-ratio:auto;min-height:520px;height:100%;border:1px solid #57472d;background:radial-gradient(ellipse at 50% 43%,#b89a6433,transparent 54%),linear-gradient(145deg,#211e18,#0d0f11)}
+.team-card-featured .team-profile-photo{object-fit:cover;object-position:center 24%;filter:saturate(.94) contrast(1.04)}
+.team-card-featured .team-card-visual:before{width:78%;border-color:#d3ad685e}
+.team-card-featured .team-card-visual:after{inset:12px;border-color:#d8c08b24}
+.team-card-featured .team-card-index,.team-card-featured .team-card-label{left:22px;font-size:10px;letter-spacing:.16em}
+.team-card-featured .team-card-index{top:22px}.team-card-featured .team-card-label{bottom:22px}
+.team-card-featured .team-card-info{padding:clamp(30px,4vw,62px);min-height:520px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 85% 10%,#c9a96e12,transparent 42%)}
+.team-card-featured .team-member-role{font:11px var(--mono);letter-spacing:.16em;color:var(--gold2)}
+.team-card-featured .team-card-info h3{font-size:clamp(32px,4vw,54px);line-height:1.04;margin:18px 0 8px;letter-spacing:-.05em}
+.team-card-featured .team-alias{display:block;font-size:.72em;margin-top:8px}
+.team-card-featured .team-card-info p{font-size:clamp(14px,1.15vw,17px);line-height:1.8;max-width:680px;color:#b7b5b0}
+.team-card-featured .team-specialty-tags{gap:10px;margin-top:26px}
+.team-card-featured .team-specialty-tags span{padding:10px 13px;font-size:9px;border-color:#80643c;color:#e0c18a;background:#c9a96e0a}
+body[data-theme="light"] .team-grid .team-card-featured{background:linear-gradient(120deg,#eee8dc,#fffdf8);border-color:#b69a6b}
+body[data-theme="light"] .team-card-featured .team-card-info{background:radial-gradient(ellipse at 85% 10%,#c9a96e18,transparent 42%)}
+body[data-theme="light"] .team-card-featured .team-card-info p{color:#55575b}
+body[data-theme="light"] .team-card-featured .team-specialty-tags span{background:#f4efe5;color:#654e2c;border-color:#c5b28e}
+@media(max-width:900px){
+ .team-grid .team-card-featured{grid-template-columns:minmax(230px,.85fr) minmax(0,1.15fr);min-height:450px}
+ .team-card-featured .team-card-visual,.team-card-featured .team-card-info{min-height:430px}
+ .team-card-featured .team-card-info{padding:28px}
+}
+@media(max-width:620px){
+ .team-grid .team-card-featured{grid-template-columns:1fr;padding:10px;min-height:0}
+ .team-card-featured .team-card-visual{min-height:390px;height:390px}
+ .team-card-featured .team-card-info{min-height:0;padding:25px 18px 28px}
+ .team-card-featured .team-card-info h3{font-size:34px}
+ .team-card-featured .team-card-info p{font-size:14px}
+ .team-card-featured .team-specialty-tags span{font-size:8px;padding:8px 9px}
+}
 </style>
 </head>
 <body>
@@ -446,12 +480,14 @@ body[data-theme="light"] .team-specialty-tags span{color:#654e2c;border-color:#c
 <div class="team-heading"><div><div class="eyebrow">03 / Leadership & people</div><h2 class="section-title">The people behind <em>the progress.</em></h2></div><div class="team-heading-copy"><p>A clear point of leadership, supported by specialists across the ecommerce customer journey.</p><span class="team-instruction">MEET THE FOUNDER · EXPLORE THE TEAM <b>↘</b></span></div></div>
 <article class="founder-card"><div class="founder-visual"><img class="founder-photo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JmrDTZ1DdWELRBUVMddIGlRPHe/b59808be-0e3e-4a07-8a8c-8d0720f83e23.jpg" alt="King Smart, founder of KINGS TEAM" loading="eager"><span class="founder-index">KINGS TEAM / FOUNDER</span><span class="founder-visual-caption">LEADERSHIP · STRATEGY · EXECUTION</span></div><div class="founder-copy"><div class="team-member-role">FOUNDER & ECOMMERCE GROWTH STRATEGIST</div><h3>King Smart</h3><p>Leads KINGS TEAM's direction and client partnerships, bringing together the right specialists to solve ecommerce growth challenges. Focused on connecting strategy with practical implementation across storefront experience, discoverability and customer growth.</p><div class="founder-pill-row"><span>TEAM LEADERSHIP</span><span>GROWTH STRATEGY</span><span>CLIENT PARTNERSHIPS</span></div><a class="founder-contact" href="#contact">CONNECT WITH THE FOUNDER <b>↗</b></a></div></article>
 <div class="team-grid" aria-label="KINGS TEAM specialist profiles">
+<article class="team-card team-card-featured"><div class="team-card-visual"><img class="team-profile-photo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JmrDTZ1DdWELRBUVMddIGlRPHe/d8f7a260-28d6-43e4-b7c6-9324cdbc0f9d.jpg" alt="Abdullahi Miqdad, Dynamic Hub — AI visibility specialist" loading="lazy"><span class="team-card-index">KT / 07</span><span class="team-card-label">AI VISIBILITY SPECIALIST</span></div><div class="team-card-info"><span class="team-member-role">AI VISIBILITY OPTIMIZATION & INTEGRATION</span><h3>Abdullahi Miqdad <span class="team-alias">(Dynamic Hub)</span></h3><p>Helps businesses strengthen online visibility and become more discoverable across AI-powered search experiences, including ChatGPT and Gemini. Integrates practical AI solutions into business operations, improves customer experiences, automates marketing workflows, attracts targeted audiences and supports sustainable growth.</p><div class="team-specialty-tags"><span>AI SEARCH VISIBILITY</span><span>AI INTEGRATION</span><span>PROCESS AUTOMATION</span><span>CUSTOMER EXPERIENCE</span></div></div></article>
+
 <article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 01</span><span class="team-card-monogram">S</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">SEO & PAID MEDIA</span><h3>Salman</h3><p>Leads search optimization and paid advertising, connecting technical search foundations with audience and campaign intent.</p></div></article>
 <article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 02</span><span class="team-card-monogram">S</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">EMAIL & COPYWRITING</span><h3>Sodisky</h3><p>Develops lifecycle email automation and conversion-focused copy to support customer journeys, retention and repeat purchase.</p></div></article>
 <article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 03</span><span class="team-card-monogram">T</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">PRODUCT & BRAND RESEARCH</span><h3>Toyin</h3><p>Works across product and market research, helping shape brand positioning and identify relevant customer and category opportunities.</p></div></article>
 <article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 04</span><span class="team-card-monogram">D</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">ECOMMERCE & STORE SETUP</span><h3>Dynamic</h3><p>Builds and configures ecommerce storefronts, with attention to usability, platform setup and the customer shopping journey.</p></div></article>
 <article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 05</span><span class="team-card-monogram">A</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">TECHNICAL DEVELOPMENT</span><h3>Azeemco</h3><p>Handles technical development, debugging and custom storefront functionality to resolve implementation challenges.</p></div></article>
-<article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 06</span><span class="team-card-monogram">K</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">AI & AUTOMATION</span><h3>Kartex</h3><p>Explores AI-enabled customer experiences and automation workflows that can make ecommerce operations more useful and responsive.</p></div></article><article class="team-card team-card-featured"><div class="team-card-visual"><img class="team-profile-photo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JmrDTZ1DdWELRBUVMddIGlRPHe/d8f7a260-28d6-43e4-b7c6-9324cdbc0f9d.jpg" alt="Abdullahi Miqdad, Dynamic Hub — AI visibility specialist" loading="lazy"><span class="team-card-index">KT / 07</span><span class="team-card-label">AI VISIBILITY SPECIALIST</span></div><div class="team-card-info"><span class="team-member-role">AI VISIBILITY OPTIMIZATION & INTEGRATION</span><h3>Abdullahi Miqdad <span class="team-alias">(Dynamic Hub)</span></h3><p>Helps businesses strengthen online visibility and become more discoverable across AI-powered search experiences, including ChatGPT and Gemini. Integrates practical AI solutions into business operations, improves customer experiences, automates marketing workflows, attracts targeted audiences and supports sustainable growth.</p><div class="team-specialty-tags"><span>AI SEARCH VISIBILITY</span><span>AI INTEGRATION</span><span>PROCESS AUTOMATION</span><span>CUSTOMER EXPERIENCE</span></div></div></article>
+<article class="team-card"><div class="team-card-visual"><span class="team-card-index">KT / 06</span><span class="team-card-monogram">K</span><span class="team-card-label">SPECIALIST PROFILE</span></div><div class="team-card-info"><span class="team-member-role">AI & AUTOMATION</span><h3>Kartex</h3><p>Explores AI-enabled customer experiences and automation workflows that can make ecommerce operations more useful and responsive.</p></div></article>
 </div><div class="team-footnote"><span>THE KINGS TEAM COLLECTIVE</span><span>LEADERSHIP · PEOPLE · EXECUTION</span></div></div></section>
 <section class="section growth-lab" id="growth-lab"><div class="container">
 <div class="section-head"><div><div class="eyebrow">04 / The KINGS TEAM growth lab</div><h2 class="section-title">See how the <em>systems connect.</em></h2></div><p class="section-intro">Explore our operating model through interactive demonstrations. Any sample metric shown here is illustrative—not client reporting or a promise of results.</p></div>
