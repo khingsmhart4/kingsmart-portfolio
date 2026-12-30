@@ -493,6 +493,21 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 .team-carousel-dots button{cursor:pointer}
 @media(max-width:900px){.team-carousel-track>.team-card,.team-carousel-track>.team-card-featured{flex-basis:calc((100% - 18px)/2);width:calc((100% - 18px)/2)}}
 @media(max-width:620px){.team-carousel-track>.team-card,.team-carousel-track>.team-card-featured{flex-basis:100%;width:100%}}
+
+/* Hand-scroll expertise rail */
+#expertise .services-scroll-hint{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--gold2);font:9px var(--mono);letter-spacing:.16em}
+#expertise .services-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 22px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;cursor:grab;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:var(--gold2) #202020}
+#expertise .services-grid.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+#expertise .services-grid::-webkit-scrollbar{height:5px}
+#expertise .services-grid::-webkit-scrollbar-track{background:#242424}
+#expertise .services-grid::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:8px}
+#expertise .services-grid>.service{flex:0 0 clamp(290px,34vw,410px);min-width:0;min-height:360px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-start}
+#expertise .services-grid>.service .learn{margin-top:auto;padding-top:24px}
+@media(max-width:700px){
+ #expertise .services-grid{gap:12px;margin-right:-20px;padding-right:20px}
+ #expertise .services-grid>.service{flex-basis:min(82vw,360px);min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){#expertise .services-grid{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -500,7 +515,7 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 <main id="top">
 <section class="cinema" aria-labelledby="cinema-title"><div class="cinema-grid"></div><div class="cinema-content"><div class="cinema-kicker">KINGS TEAM® — DIGITAL COMMERCE / SHOWREEL</div><h1 id="cinema-title">Beyond the <em>storefront.</em></h1><p class="cinema-sub">We bring design, discoverability and digital growth together to create ecommerce experiences built to move businesses forward.</p><div class="cinema-stage" id="cinemaStage"><div class="video-fallback"><div class="vf-orbit"></div><div class="vf-word">EM®</div></div><!-- Add the final Higgsfield MP4 here as assets/kingsmart-showreel.mp4 --></div><div class="cinema-progress"><span></span></div><div class="cinema-controls"><a class="button" href="#live-work">Explore the work ↓</a><button class="video-sound" id="soundToggle" type="button" disabled aria-disabled="true">SHOWREEL VIDEO PENDING</button></div><div class="hero-meta" style="justify-content:center;margin-top:28px"><span>DESIGN</span><span>DISCOVERABILITY</span><span>GROWTH</span></div></div></section>
 <div class="marquee"><div class="container marquee-row"><div class="marquee-label">PLATFORMS & ECOSYSTEMS</div><div class="platforms"><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>WIX</span><span>KLAVIYO</span><span>GOOGLE</span><span>AI SEARCH</span></div></div></div>
-<section class="section" id="expertise"><div class="container"><div class="section-head"><div><div class="eyebrow">01 / Expertise</div><h2 class="section-title">One store. Connected growth systems. <em>Better decisions.</em></h2></div><p class="section-intro">A coordinated team covering store foundations, search discovery, customer acquisition, conversion and retention. Strategy and implementation are connected to the commercial objective—not treated as isolated services.</p></div><div class="services-grid">
+<section class="section" id="expertise"><div class="container"><div class="section-head"><div><div class="eyebrow">01 / Expertise</div><h2 class="section-title">One store. Connected growth systems. <em>Better decisions.</em></h2></div><p class="section-intro">A coordinated team covering store foundations, search discovery, customer acquisition, conversion and retention. Strategy and implementation are connected to the commercial objective—not treated as isolated services.</p></div><div class="services-scroll-hint"><span>DRAG OR SWIPE TO EXPLORE</span><span aria-hidden="true">← &nbsp; →</span></div><div class="services-grid" aria-label="KINGS TEAM expertise services">
 <article class="service"><div class="service-no">01 — FOUNDATIONS</div><div class="service-icon">↗</div><h3>Store Audit & Technical SEO</h3><p>Indexing, crawlability, site structure, metadata, broken links, speed signals and technical issues that can limit organic performance.</p><span class="learn">Audit / Diagnose / Prioritize</span></article>
 <article class="service"><div class="service-no">02 — DISCOVERY</div><div class="service-icon">⌕</div><h3>SEO & Search Visibility</h3><p>Keyword and competitor research, product and collection optimization, internal linking, structured data and Google/Bing visibility.</p><span class="learn">Research / Optimize / Measure</span></article>
 <article class="service"><div class="service-no">03 — EMERGING SEARCH</div><div class="service-icon">✳</div><h3>AI Visibility Optimization</h3><p>Improve how your brand and products are represented across AI-assisted discovery experiences and answer engines.</p><span class="learn">AEO / GEO / Entity clarity</span></article>
@@ -711,6 +726,35 @@ themeToggle.addEventListener('click',()=>{
  try{localStorage.setItem('kings-team-theme',next)}catch(e){}
 });
 
+
+// Mouse drag support for the expertise rail; touch devices retain native swipe scrolling.
+(function(){
+ const rail=document.querySelector('#expertise .services-grid');
+ if(!rail)return;
+ let down=false,startX=0,startScroll=0,moved=false;
+ rail.addEventListener('pointerdown',function(e){
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  down=true;moved=false;startX=e.clientX;startScroll=rail.scrollLeft;
+  rail.classList.add('is-dragging');
+  rail.setPointerCapture(e.pointerId);
+ });
+ rail.addEventListener('pointermove',function(e){
+  if(!down)return;
+  const dx=e.clientX-startX;
+  if(Math.abs(dx)>4)moved=true;
+  rail.scrollLeft=startScroll-dx;
+ });
+ function stop(e){
+  if(!down)return;
+  down=false;rail.classList.remove('is-dragging');
+  if(e&&rail.hasPointerCapture&&rail.hasPointerCapture(e.pointerId))rail.releasePointerCapture(e.pointerId);
+ }
+ rail.addEventListener('pointerup',stop);
+ rail.addEventListener('pointercancel',stop);
+ rail.addEventListener('click',function(e){
+  if(moved){e.preventDefault();e.stopPropagation();moved=false;}
+ },true);
+})();
 const teamCarousel=document.querySelector('.team-carousel');
 if(teamCarousel){
  const track=teamCarousel.querySelector('.team-carousel-track');
