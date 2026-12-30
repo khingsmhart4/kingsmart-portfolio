@@ -513,6 +513,30 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 .team-carousel-viewport{overflow:hidden;min-width:0}
 .team-carousel-track{width:max-content;max-width:none}
 .team-carousel-track>.team-card{flex-shrink:0!important}
+
+/* Responsive native-scroll team carousel */
+.team-carousel{width:100%;max-width:100%;min-width:0;overflow:visible}
+.team-carousel-viewport{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:var(--gold2) #202020;padding:10px 2px 22px}
+.team-carousel-viewport::-webkit-scrollbar{height:4px}
+.team-carousel-viewport::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:8px}
+.team-carousel-track{display:flex!important;flex-wrap:nowrap!important;align-items:stretch;width:max-content!important;max-width:none!important;gap:18px;transform:none!important;transition:none!important;will-change:auto}
+.team-carousel-track>.team-card,.team-carousel-track>.team-card-featured{display:block!important;position:relative;flex:0 0 calc((min(100vw - 64px, 1280px) - 36px)/3)!important;width:calc((min(100vw - 64px, 1280px) - 36px)/3)!important;max-width:none!important;min-width:0!important;scroll-snap-align:start;scroll-snap-stop:always}
+.team-carousel-track>.team-card .team-card-visual{aspect-ratio:4/4.2!important;height:auto!important;min-height:0!important}
+.team-carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.team-carousel-controls button{touch-action:manipulation}
+@media(max-width:900px){
+ .team-carousel-track>.team-card,.team-carousel-track>.team-card-featured{flex-basis:calc((min(100vw - 48px, 1280px) - 18px)/2)!important;width:calc((min(100vw - 48px, 1280px) - 18px)/2)!important}
+}
+@media(max-width:620px){
+ .team-carousel-viewport{margin:0;width:100%;padding:8px 0 18px;scroll-padding-inline:0}
+ .team-carousel-track{gap:12px}
+ .team-carousel-track>.team-card,.team-carousel-track>.team-card-featured{flex-basis:calc(100vw - 48px)!important;width:calc(100vw - 48px)!important}
+ .team-carousel-track>.team-card .team-card-visual{aspect-ratio:4/3.8!important}
+ .team-carousel-track>.team-card .team-card-info{padding:14px 15px 16px!important}
+ .team-carousel-controls{gap:10px}
+ .team-carousel-dots{display:flex;flex-wrap:wrap;justify-content:center;max-width:65vw}
+}
+@media(prefers-reduced-motion:reduce){.team-carousel-viewport{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -764,40 +788,41 @@ themeToggle.addEventListener('click',()=>{
 })();
 const teamCarousel=document.querySelector('.team-carousel');
 if(teamCarousel){
+ const viewport=teamCarousel.querySelector('.team-carousel-viewport');
  const track=teamCarousel.querySelector('.team-carousel-track');
- const cards=[...track.querySelectorAll('.team-card')];
+ const cards=[...track.querySelectorAll(':scope > .team-card')];
  const dots=teamCarousel.querySelector('.team-carousel-dots');
  const prev=teamCarousel.querySelector('.team-carousel-prev');
  const next=teamCarousel.querySelector('.team-carousel-next');
- const modal=document.getElementById('teamProfileModal');
- const modalContent=modal.querySelector('.team-profile-modal-content');
- const dialog=modal.querySelector('.team-profile-dialog');
- document.body.appendChild(modal);
- let active=0,lastFocus=null;
+ let active=0,scrollTimer;
+ function perView(){return window.innerWidth<=620?1:window.innerWidth<=900?2:3}
+ function maxIndex(){return Math.max(0,cards.length-perView())}
+ function update(){
+  const step=Math.max(1,Math.round((cards[1]?.offsetLeft||0)-(cards[0]?.offsetLeft||0)));
+  active=Math.max(0,Math.min(maxIndex(),Math.round(viewport.scrollLeft/step)));
+  [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+  prev.disabled=active===0;next.disabled=active>=maxIndex();
+ }
+ function go(n){
+  active=Math.max(0,Math.min(n,maxIndex()));
+  const card=cards[active];
+  if(card)viewport.scrollTo({left:card.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  update();
+ }
  cards.forEach((card,i)=>{
-  const dot=document.createElement('button');
-  dot.type='button';dot.setAttribute('aria-label','Show team member '+(i+1));
-  dot.addEventListener('click',()=>go(i));dots.append(dot);
+  const dot=document.createElement('button');dot.type='button';
+  dot.setAttribute('aria-label','Show team member '+(i+1));
+  dot.addEventListener('click',()=>go(Math.min(i,maxIndex())));
+  dots.append(dot);
   card.setAttribute('aria-label','View '+(card.querySelector('h3')?.textContent.trim()||'team member')+' profile');
  });
- function perView(){return window.innerWidth<=620?1:window.innerWidth<=900?2:3}
- function go(n){
-  const max=Math.max(0,cards.length-perView());
-  active=Math.max(0,Math.min(n,max));
-  const card=cards[active];
-  const viewport=teamCarousel.querySelector('.team-carousel-viewport');
-  const offset=card.getBoundingClientRect().left-viewport.getBoundingClientRect().left+viewport.scrollLeft;
-  track.style.transform='translate3d(-'+offset+'px,0,0)';
-  [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
-  prev.disabled=active===0;next.disabled=active>=max;
- }
  prev.addEventListener('click',()=>go(active-1));
  next.addEventListener('click',()=>go(active+1));
+ viewport.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(update,70)},{passive:true});
  let resizeTimer;
- window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>go(active),120)});
- go(0);
-}
-</script>
+ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>go(Math.min(active,maxIndex())),120)});
+ update();
+}</script>
 <script>
 (function(){
  function initTeamProfiles(){
