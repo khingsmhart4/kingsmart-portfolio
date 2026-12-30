@@ -689,6 +689,103 @@ body:not([data-theme="light"]) .team-card-sales:hover{box-shadow:0 22px 52px rgb
  .cinema-stage video{object-position:center}
 }
 @media(prefers-reduced-motion:reduce){.cinema:before{animation:none}}
+
+/* Mobile refinement pass — preserve the desktop composition and existing interactions. */
+html{width:100%;overflow-x:clip}
+body{width:100%;overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+:where(.container,.cinema-content,.section,.contact-section){min-width:0}
+@media(max-width:760px){
+  .container{width:calc(100% - 36px)}
+  header{height:68px}
+  header .nav{gap:8px}
+  .brand-lockup{min-width:0;max-width:calc(100% - 112px);gap:6px;font-size:clamp(11px,3.1vw,14px);letter-spacing:.035em}
+  .brand-lockup img{width:34px;height:31px}
+  .brand-lockup>span{white-space:normal;line-height:1.12;display:block}
+  .brand-lockup small{font-size:8px}
+  .menu{flex:0 0 38px;width:38px;height:42px;display:grid;place-items:center;font-size:23px;padding:0}
+  .nav-theme-toggle{flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0 0 0 auto!important}
+  nav{top:68px;max-height:calc(100dvh - 68px);padding:14px 20px 24px;gap:0}
+  nav a{font-size:14px;padding:14px 2px}
+  nav .nav-cta{margin-top:12px}
+  .cinema{min-height: min(100svh,900px);min-height:min(100dvh,900px);min-height:100svh;min-height:100dvh}
+  .cinema-content{padding:clamp(104px,15vh,138px) 18px 42px}
+  .cinema-kicker{font-size:9px;letter-spacing:.15em;line-height:1.6}
+  .cinema h1{font-size:clamp(42px,12.5vw,68px);line-height:.98;letter-spacing:-.075em;margin:20px auto 16px}
+  .cinema-sub{font-size:13px;line-height:1.65;max-width:440px;margin-bottom:20px}
+  .cinema-stage{margin:24px auto 20px}
+  .cinema-controls{gap:10px}
+  .cinema-controls .button,.video-sound{min-height:46px;padding:13px 15px;font-size:10px}
+  .cinema-progress{width:100%}
+  .cinema-content>.hero-meta{gap:10px 15px;font-size:9px;line-height:1.5}
+  .marquee{padding:17px 0}
+  .marquee-row{align-items:flex-start;gap:13px}
+  .platforms{gap:12px 17px;font-size:10px;line-height:1.6}
+  .section{padding:66px 0}
+  .section-head{gap:14px;margin-bottom:30px}
+  .section-title{font-size:clamp(32px,9vw,43px);line-height:1.08}
+  .section-intro{font-size:13px;line-height:1.7}
+  .audit-strip{padding:22px}
+  .audit-strip h3{font-size:21px}
+  .work-grid,.about-layout,.process-layout,.faq-layout,.contact-panel{grid-template-columns:minmax(0,1fr)}
+  .work-grid{gap:15px}
+  .work-art{height:clamp(190px,58vw,260px)}
+  .work-info{padding:20px}
+  .work-meta{font-size:9px;flex-wrap:wrap}
+  .work-info h3{font-size:21px}
+  .live-intro{display:block;margin-bottom:25px}
+  .live-intro p{font-size:13px}
+  .live-project,.live-project:nth-child(even){grid-template-columns:minmax(0,1fr);gap:17px;padding:25px 0;min-height:0}
+  .live-project:nth-child(even) .live-copy,.live-project:nth-child(even) .live-window{order:initial}
+  .live-copy h3{font-size:clamp(28px,8vw,38px)}
+  .live-window{min-width:0;padding:6px}
+  .live-tour-stage{height:clamp(300px,105vw,440px)}
+  .live-tour-controls{gap:7px;flex-wrap:wrap}
+  .live-tour-button{min-height:40px}
+  .team-carousel{overflow:hidden}
+  .team-carousel-viewport{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .team-carousel-viewport::-webkit-scrollbar{display:none}
+  .team-carousel-track>.team-card{scroll-snap-align:start}
+  .team-carousel-track>.team-card .team-card-info h3{overflow-wrap:anywhere}
+  .team-carousel-dots{gap:8px}
+  .team-carousel-prev,.team-carousel-next,.carousel-arrow{min-width:42px;min-height:42px}
+  .team-profile-modal{padding:8px!important}
+  .team-profile-dialog{width:min(100%,560px)!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important}
+  .team-profile-editorial-media{height:clamp(220px,48vh,360px)!important}
+  .team-profile-editorial-body h2{overflow-wrap:anywhere}
+  .contact-section{padding:64px 0}
+  .contact-panel{padding:22px;gap:28px}
+  .contact-panel h2{font-size:clamp(34px,9vw,46px)}
+  .contact-links a{font-size:12px;overflow-wrap:anywhere}
+  .contact-form{min-width:0}
+  .field input,.field textarea,.field select{min-height:48px;font-size:16px}
+  .field textarea{min-height:120px}
+  .footer-row{gap:14px}
+  .footer-links{gap:12px 18px}
+}
+@media(max-width:390px){
+  .container{width:calc(100% - 28px)}
+  .brand-lockup{font-size:10px;max-width:calc(100% - 104px)}
+  .brand-lockup img{width:30px;height:28px}
+  .nav-theme-toggle{flex-basis:36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important}
+  .menu{flex-basis:34px;width:34px}
+  .cinema-content{padding-left:14px;padding-right:14px}
+  .cinema h1{font-size:clamp(39px,12vw,48px)}
+  .cinema-controls{flex-direction:column;align-items:stretch;width:min(100%,300px);margin-left:auto;margin-right:auto}
+  .cinema-controls .button,.cinema-controls .video-sound{width:100%}
+  .section-title{font-size:32px}
+  .contact-panel{padding:18px}
+}
+@media(hover:none){
+  .button:hover,.work-card:hover,.insight-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinema-progress span{animation:none;width:100%}
+  .team-carousel-track{transition:none}
+}
+
 </style>
 </head>
 <body>
