@@ -633,6 +633,16 @@ body:not([data-theme="light"]) .team-carousel-track .team-card:focus-visible{
 }
 body:not([data-theme="light"]) .team-carousel-track .team-card{transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease!important}
 
+
+/* Unify Salman and Deeyah portrait environments with the charcoal / antique-gold portfolio palette. */
+.team-card-sales .team-card-visual{background:radial-gradient(ellipse at 50% 36%,rgba(174,126,48,.30) 0%,rgba(54,39,19,.32) 34%,#0b0b0c 76%)!important}
+.team-card-sales .team-profile-photo{position:relative!important;z-index:0!important}
+.team-card-sales .team-card-visual:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(10,10,11,.06) 25%,rgba(10,10,11,.20) 68%,rgba(10,10,11,.82) 100%),linear-gradient(135deg,rgba(201,169,110,.16),transparent 46%)!important;mix-blend-mode:multiply!important}
+.team-card-sales .team-card-visual:after{z-index:1!important}
+.team-card-salman .team-profile-photo{object-position:center 20%!important;filter:brightness(.96) contrast(1.04) saturate(.92)!important}
+.team-card-sales:not(.team-card-salman) .team-profile-photo{filter:grayscale(.42) sepia(.16) brightness(.82) contrast(1.08) saturate(.78)!important;object-position:center 24%!important}
+.team-card-sales .team-card-index,.team-card-sales .team-card-label{z-index:3!important}
+
 /* Sales specialist portraits: consistent KINGS TEAM dark/gold editorial treatment */
 .team-card-sales .team-card-visual{position:relative!important;background:#11100d!important;overflow:hidden!important}
 .team-card-sales .team-profile-photo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 28%!important;filter:none!important;image-rendering:auto!important;backface-visibility:hidden!important;transform:translateZ(0);transition:transform .7s cubic-bezier(.2,.7,.2,1)!important}
