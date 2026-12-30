@@ -551,23 +551,20 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 @media(max-width:620px){.team-sparkle-layer{inset:-12px -5px}.team-sparkle{width:3px;height:3px}.team-sparkle:after{height:11px}}
 @media(prefers-reduced-motion:reduce){.team-sparkle{animation:none;opacity:.35}.team-carousel-viewport{scroll-behavior:auto}}
 
-/* Reliable autoplay + visible gold star field */
-.team-carousel{position:relative!important;isolation:isolate!important;overflow:visible!important;width:100%!important}
-.team-carousel-viewport{display:block!important;width:100%!important;overflow:hidden!important;scroll-behavior:smooth!important;scroll-snap-type:none!important}
-.team-carousel-track{display:flex!important;flex-wrap:nowrap!important;transform:translate3d(0,0,0);width:max-content!important;gap:18px!important;transition:transform .65s cubic-bezier(.2,.75,.2,1)!important;will-change:transform}
-.team-carousel-track>.team-card{flex:0 0 auto!important;min-width:0!important;scroll-snap-align:none!important}
-.team-sparkle-layer{position:absolute!important;inset:-28px -18px!important;z-index:8!important;overflow:hidden!important;pointer-events:none!important}
-.team-sparkle{position:absolute!important;left:var(--sx)!important;top:var(--sy)!important;width:4px!important;height:4px!important;border-radius:50%!important;background:#ffe6a8!important;opacity:0!important;box-shadow:0 0 7px 3px #f4ce75,0 0 20px 7px #c99739!important;animation:teamSparkle var(--sd) ease-in-out var(--delay) infinite!important}
-.team-sparkle:before,.team-sparkle:after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;background:linear-gradient(transparent,#ffe7ad,transparent)!important;transform:translate(-50%,-50%)!important}
-.team-sparkle:before{width:1px!important;height:18px!important}.team-sparkle:after{width:18px!important;height:1px!important}
-@keyframes teamSparkle{0%,100%{opacity:0;transform:scale(.25) rotate(0)}45%{opacity:.95;transform:scale(1.35) rotate(45deg)}70%{opacity:.25;transform:scale(.65) rotate(90deg)}}
-@media(max-width:620px){.team-sparkle-layer{inset:-12px -8px!important}.team-sparkle:before{height:12px!important}.team-sparkle:after{width:12px!important}}
-/* Keep the gold sparkle visible even when the device requests reduced motion. */
-.team-sparkle-layer{display:block!important;visibility:visible!important;opacity:1!important}
-.team-sparkle{animation:teamSparkle var(--sd,2.5s) ease-in-out var(--delay,0s) infinite!important;opacity:0!important}
-.team-carousel-viewport{touch-action:pan-y!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
-.team-carousel-viewport.is-dragging{cursor:grabbing!important}
-.team-carousel-track>.team-card{user-select:none!important;-webkit-user-select:none!important}
+/* Team carousel: native horizontal scrolling, drag support and gold particles */
+.team-carousel{position:relative!important;width:100%!important;overflow:visible!important;isolation:isolate!important}
+.team-carousel-viewport{display:block!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-behavior:smooth!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;cursor:grab!important;scrollbar-width:none!important}
+.team-carousel-viewport::-webkit-scrollbar{display:none!important}
+.team-carousel-viewport.is-dragging{cursor:grabbing!important;scroll-behavior:auto!important;scroll-snap-type:none!important}
+.team-carousel-track{display:flex!important;flex-wrap:nowrap!important;gap:18px!important;width:max-content!important;transform:none!important;transition:none!important;will-change:auto!important}
+.team-carousel-track>.team-card{flex:0 0 calc((min(100vw - 64px,1220px) - 36px)/3)!important;min-width:0!important;scroll-snap-align:start!important;user-select:none!important;-webkit-user-select:none!important}
+.team-sparkle-layer{position:absolute!important;inset:-24px -18px!important;z-index:8!important;overflow:hidden!important;pointer-events:none!important;display:block!important;visibility:visible!important}
+.team-sparkle{position:absolute!important;left:var(--sx)!important;top:var(--sy)!important;width:5px!important;height:5px!important;border-radius:50%!important;background:#ffe6a8!important;opacity:0!important;box-shadow:0 0 8px 3px #f4ce75,0 0 22px 8px #c99739!important;animation:teamSparkle var(--sd,2.4s) ease-in-out var(--delay,0s) infinite!important}
+.team-sparkle:before,.team-sparkle:after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;background:#ffe7ad!important;transform:translate(-50%,-50%)!important;box-shadow:0 0 7px #e8c77a!important}
+.team-sparkle:before{width:1px!important;height:20px!important}.team-sparkle:after{width:20px!important;height:1px!important}
+@keyframes teamSparkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1.35) rotate(45deg)}70%{opacity:.45;transform:scale(.65) rotate(90deg)}}
+@media(max-width:900px){.team-carousel-track>.team-card{flex-basis:calc((min(100vw - 48px,720px) - 18px)/2)!important}}
+@media(max-width:620px){.team-carousel-track>.team-card{flex-basis:calc(100vw - 42px)!important}.team-sparkle-layer{inset:-14px -8px!important}.team-sparkle:before{height:13px!important}.team-sparkle:after{width:13px!important}}
 </style>
 </head>
 <body>
@@ -819,109 +816,83 @@ themeToggle.addEventListener('click',()=>{
 })();</script>
 <script>
 /* Isolated team carousel controller: independent of other page scripts. */
-(function initKingsTeamCarousel(){
- const boot=()=>{
-  const root=document.querySelector('.team-carousel');
-  if(!root||root.dataset.autoReady==='1')return;
-  const viewport=root.querySelector('.team-carousel-viewport');
-  const track=root.querySelector('.team-carousel-track');
-  const dots=root.querySelector('.team-carousel-dots');
-  const prev=root.querySelector('.team-carousel-prev');
-  const next=root.querySelector('.team-carousel-next');
-  if(!viewport||!track||!dots||!prev||!next)return;
-  const cards=Array.from(track.children).filter(el=>el.classList.contains('team-card'));
-  if(cards.length<2)return;
-  root.dataset.autoReady='1';
-  let active=0,timer=null,resumeTimer=null,drag=null,suppressClick=false;
-  const gap=18;
-  const perView=()=>innerWidth<=620?1:innerWidth<=900?2:3;
-  const max=()=>Math.max(0,cards.length-perView());
-  const distanceFor=i=>cards[i]?cards[i].offsetLeft:0;
-  function update(){
-   dots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-current',i===active?'true':'false'));
-   prev.disabled=active===0;next.disabled=active>=max();
-  }
-  function go(index,animate=true){
-   active=index>max()?0:Math.max(0,Math.min(index,max()));
-   track.style.transition=animate?'transform .65s cubic-bezier(.2,.75,.2,1)':'none';
-   track.style.transform='translate3d(-'+distanceFor(active)+'px,0,0)';
-   update();
-  }
-  function sizeCards(){
-   const visible=perView(),available=Math.max(240,viewport.clientWidth-4);
-   const width=(available-gap*(visible-1))/visible;
-   cards.forEach(card=>{card.style.flex='0 0 '+width+'px';card.style.width=width+'px'});
-   go(Math.min(active,max()),false);
-  }
-  function stop(){if(timer){clearInterval(timer);timer=null}}
-  function start(){stop();timer=setInterval(()=>go(active>=max()?0:active+1),4500)}
-  function pauseForInteraction(){stop();if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(start,6500)}
-  dots.replaceChildren();
-  cards.forEach((card,i)=>{
-   const dot=document.createElement('button');dot.type='button';
-   dot.setAttribute('aria-label','Show team member '+(i+1));
-   dot.addEventListener('click',()=>{go(Math.min(i,max()));pauseForInteraction()});
-   dots.append(dot);
-  });
-  prev.addEventListener('click',()=>{go(Math.max(0,active-1));pauseForInteraction()});
-  next.addEventListener('click',()=>{go(active>=max()?0:active+1);pauseForInteraction()});
-  viewport.addEventListener('pointerdown',e=>{
-   if(e.pointerType==='mouse'&&e.button!==0)return;
-   pauseForInteraction();
-   drag={id:e.pointerId,x:e.clientX,base:distanceFor(active),moved:false};
-   viewport.classList.add('is-dragging');
-   try{viewport.setPointerCapture(e.pointerId)}catch(err){}
-  });
-  viewport.addEventListener('pointermove',e=>{
-   if(!drag||drag.id!==e.pointerId)return;
-   const dx=e.clientX-drag.x;
-   if(Math.abs(dx)>7)drag.moved=true;
-   if(drag.moved){
-    track.style.transition='none';
-    const maxDistance=distanceFor(max());
-    const nextDistance=Math.max(0,Math.min(maxDistance,drag.base-dx));
-    track.style.transform='translate3d(-'+nextDistance+'px,0,0)';
+(function(){
+ function initKingsTeamCarousel(){
+  try{
+   var root=document.querySelector('.team-carousel');
+   if(!root||root.dataset.carouselV3==='ready')return;
+   var viewport=root.querySelector('.team-carousel-viewport');
+   var track=root.querySelector('.team-carousel-track');
+   var dots=root.querySelector('.team-carousel-dots');
+   var prev=root.querySelector('.team-carousel-prev');
+   var next=root.querySelector('.team-carousel-next');
+   if(!viewport||!track||!dots||!prev||!next)return;
+   var cards=Array.prototype.filter.call(track.children,function(el){return el.classList.contains('team-card')});
+   if(cards.length<2)return;
+   root.dataset.carouselV3='ready';
+   var active=0,timer=null,resumeTimer=null,drag=null,ignoreClick=false;
+   function visible(){return window.innerWidth<=620?1:window.innerWidth<=900?2:3}
+   function maxIndex(){return Math.max(0,cards.length-visible())}
+   function cardLeft(card){var vr=viewport.getBoundingClientRect(),cr=card.getBoundingClientRect();return viewport.scrollLeft+cr.left-vr.left}
+   function update(){
+    Array.prototype.forEach.call(dots.children,function(dot,i){dot.setAttribute('aria-current',i===active?'true':'false')});
+    prev.disabled=active===0;next.disabled=active>=maxIndex();
    }
-  });
-  function finishDrag(e){
-   if(!drag||drag.id!==e.pointerId)return;
-   const wasMoved=drag.moved,dx=e.clientX-drag.x;
-   drag=null;viewport.classList.remove('is-dragging');
-   if(wasMoved){
-    suppressClick=true;
-    if(Math.abs(dx)>35)go(Math.max(0,Math.min(max(),active+(dx<0?1:-1))));
-    else{
-     const transform=getComputedStyle(track).transform;
-     let current=0;
-     if(transform&&transform!=='none'){const m=transform.match(/matrix\(([^)]+)\)/);if(m)current=Math.abs(parseFloat(m[1].split(',')[4])||0)}
-     let nearest=0,best=Infinity;
-     cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-current);if(d<best){best=d;nearest=i}});
-     go(nearest);
-    }
-    setTimeout(()=>{suppressClick=false},350);
+   function go(index,behavior){
+    active=index>maxIndex()?0:Math.max(0,Math.min(index,maxIndex()));
+    viewport.scrollTo({left:Math.max(0,cardLeft(cards[active])),behavior:behavior||'smooth'});
+    update();
    }
-   pauseForInteraction();
-  }
-  viewport.addEventListener('pointerup',finishDrag);
-  viewport.addEventListener('pointercancel',finishDrag);
-  viewport.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation()}},true);
-  window.addEventListener('resize',sizeCards);
-  let layer=root.querySelector('.team-sparkle-layer');
-  if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';layer.setAttribute('aria-hidden','true');root.append(layer)}
-  layer.replaceChildren();
-  for(let i=0;i<42;i++){
-   const star=document.createElement('i');star.className='team-sparkle';
-   star.style.setProperty('--sx',(2+(i*37)%96)+'%');
-   star.style.setProperty('--sy',(3+(i*23)%94)+'%');
-   star.style.setProperty('--sd',(1.8+(i%6)*.45)+'s');
-   star.style.setProperty('--delay',(-i*.31)+'s');
-   layer.append(star);
-  }
-  sizeCards();start();
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();
-</script>
+   function stop(){if(timer){clearInterval(timer);timer=null}}
+   function start(){stop();timer=setInterval(function(){go(active>=maxIndex()?0:active+1)},4500)}
+   function pause(){stop();if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(start,6500)}
+   dots.replaceChildren();
+   cards.forEach(function(card,i){
+    var dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show team member '+(i+1));
+    dot.addEventListener('click',function(){go(Math.min(i,maxIndex()));pause()});dots.appendChild(dot);
+   });
+   prev.addEventListener('click',function(){go(Math.max(0,active-1));pause()});
+   next.addEventListener('click',function(){go(active>=maxIndex()?0:active+1);pause()});
+   var scrollFrame=false;
+   viewport.addEventListener('scroll',function(){
+    if(scrollFrame)return;scrollFrame=true;
+    requestAnimationFrame(function(){
+     var left=viewport.getBoundingClientRect().left,nearest=0,best=Infinity;
+     cards.forEach(function(card,i){var d=Math.abs(card.getBoundingClientRect().left-left);if(d<best){best=d;nearest=i}});
+     active=Math.min(nearest,maxIndex());update();scrollFrame=false;
+    });
+   },{passive:true});
+   viewport.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    pause();
+    if(e.pointerType==='mouse'){drag={x:e.clientX,left:viewport.scrollLeft,id:e.pointerId,moved:false};viewport.classList.add('is-dragging');try{viewport.setPointerCapture(e.pointerId)}catch(err){}}
+   });
+   viewport.addEventListener('pointermove',function(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    var dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.moved=true;
+    if(drag.moved){viewport.scrollLeft=drag.left-dx;e.preventDefault()}
+   });
+   function finish(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    if(drag.moved){ignoreClick=true;var left=viewport.scrollLeft,nearest=0,best=Infinity;cards.forEach(function(card,i){var d=Math.abs(cardLeft(card)-left);if(d<best){best=d;nearest=i}});go(nearest,'smooth');setTimeout(function(){ignoreClick=false},300)}
+    drag=null;viewport.classList.remove('is-dragging');pause();
+   }
+   viewport.addEventListener('pointerup',finish);viewport.addEventListener('pointercancel',finish);
+   viewport.addEventListener('click',function(e){if(ignoreClick){e.preventDefault();e.stopPropagation()}},true);
+   window.addEventListener('resize',function(){go(Math.min(active,maxIndex()),'auto')});
+   var layer=root.querySelector('.team-sparkle-layer');
+   if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';layer.setAttribute('aria-hidden','true');root.appendChild(layer)}
+   layer.replaceChildren();
+   for(var n=0;n<48;n++){
+    var star=document.createElement('i');star.className='team-sparkle';
+    star.style.setProperty('--sx',(2+(n*37)%96)+'%');star.style.setProperty('--sy',(3+(n*23)%94)+'%');
+    star.style.setProperty('--sd',(1.5+(n%7)*.4)+'s');star.style.setProperty('--delay',(-n*.27)+'s');layer.appendChild(star);
+   }
+   update();start();
+  }catch(error){console.error('KINGS TEAM carousel initialization failed:',error)}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initKingsTeamCarousel,{once:true});else initKingsTeamCarousel();
+})();</script>
 <script>
 (function(){
  function initTeamProfiles(){
