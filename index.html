@@ -550,6 +550,19 @@ body[data-theme="light"] .team-profile-close{background:#f3f0e8!important;color:
 .team-carousel-controls{position:relative;z-index:4}
 @media(max-width:620px){.team-sparkle-layer{inset:-12px -5px}.team-sparkle{width:3px;height:3px}.team-sparkle:after{height:11px}}
 @media(prefers-reduced-motion:reduce){.team-sparkle{animation:none;opacity:.35}.team-carousel-viewport{scroll-behavior:auto}}
+
+/* Reliable autoplay + visible gold star field */
+.team-carousel{position:relative!important;isolation:isolate!important;overflow:visible!important}
+.team-carousel-viewport{overflow-x:auto!important;overflow-y:hidden!important;scroll-behavior:smooth!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important}
+.team-carousel-track{display:flex!important;flex-wrap:nowrap!important;transform:none!important;width:max-content!important}
+.team-carousel-track>.team-card{flex-shrink:0!important;scroll-snap-align:start!important}
+.team-sparkle-layer{position:absolute!important;inset:-28px -18px!important;z-index:8!important;overflow:hidden!important;pointer-events:none!important}
+.team-sparkle{position:absolute!important;left:var(--sx)!important;top:var(--sy)!important;width:4px!important;height:4px!important;border-radius:50%!important;background:#ffe6a8!important;opacity:0!important;box-shadow:0 0 7px 3px #f4ce75,0 0 20px 7px #c99739!important;animation:teamSparkle var(--sd) ease-in-out var(--delay) infinite!important}
+.team-sparkle:before,.team-sparkle:after{content:""!important;position:absolute!important;left:50%!important;top:50%!important;background:linear-gradient(transparent,#ffe7ad,transparent)!important;transform:translate(-50%,-50%)!important}
+.team-sparkle:before{width:1px!important;height:18px!important}.team-sparkle:after{width:18px!important;height:1px!important}
+@keyframes teamSparkle{0%,100%{opacity:0;transform:scale(.25) rotate(0)}45%{opacity:.95;transform:scale(1.35) rotate(45deg)}70%{opacity:.25;transform:scale(.65) rotate(90deg)}}
+@media(max-width:620px){.team-sparkle-layer{inset:-12px -8px!important}.team-sparkle:before{height:12px!important}.team-sparkle:after{width:12px!important}}
+@media(prefers-reduced-motion:reduce){.team-sparkle{animation:none!important;opacity:.35!important}}
 </style>
 </head>
 <body>
@@ -799,71 +812,60 @@ themeToggle.addEventListener('click',()=>{
   if(moved){e.preventDefault();e.stopPropagation();moved=false;}
  },true);
 })();
-const teamCarousel=document.querySelector('.team-carousel');
-if(teamCarousel){
- const viewport=teamCarousel.querySelector('.team-carousel-viewport');
- const track=teamCarousel.querySelector('.team-carousel-track');
- const cards=[...track.querySelectorAll(':scope > .team-card')];
- const dots=teamCarousel.querySelector('.team-carousel-dots');
- const prev=teamCarousel.querySelector('.team-carousel-prev');
- const next=teamCarousel.querySelector('.team-carousel-next');
- let active=0,scrollTimer,autoTimer,resumeTimer,paused=false,visible=true,touching=false;
- function perView(){return window.innerWidth<=620?1:window.innerWidth<=900?2:3}
- function maxIndex(){return Math.max(0,cards.length-perView())}
- function stepSize(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:0}
- function update(){
-  const step=Math.max(1,stepSize());
-  active=Math.max(0,Math.min(maxIndex(),Math.round(viewport.scrollLeft/step)));
-  [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
-  prev.disabled=active===0;next.disabled=active>=maxIndex();
- }
- function go(n,behavior='smooth'){
-  active=Math.max(0,Math.min(n,maxIndex()));
-  const card=cards[active];
-  if(card)viewport.scrollTo({left:card.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':behavior});
-  update();
- }
- function pauseAuto(){
-  paused=true;clearInterval(autoTimer);clearTimeout(resumeTimer);
- }
- function resumeAutoLater(){
-  pauseAuto();
-  resumeTimer=setTimeout(()=>{paused=false;startAuto()},6500);
- }
- function startAuto(){
-  clearInterval(autoTimer);
-  if(paused||!visible||cards.length<=perView()||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  autoTimer=setInterval(()=>{
-   if(paused||!visible||document.hidden)return;
-   if(active>=maxIndex())go(0,'smooth');else go(active+1,'smooth');
-  },3600);
- }
- cards.forEach((card,i)=>{
-  const dot=document.createElement('button');dot.type='button';
-  dot.setAttribute('aria-label','Show team member '+(i+1));
-  dot.addEventListener('click',()=>{pauseAuto();go(Math.min(i,maxIndex()));resumeAutoLater()});
-  dots.append(dot);
-  card.setAttribute('aria-label','View '+(card.querySelector('h3')?.textContent.trim()||'team member')+' profile');
- });
- prev.addEventListener('click',()=>{pauseAuto();go(active-1);resumeAutoLater()});
- next.addEventListener('click',()=>{pauseAuto();go(active+1);resumeAutoLater()});
- viewport.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(update,70)},{passive:true});
- ['pointerdown','touchstart','wheel','focusin'].forEach(evt=>viewport.addEventListener(evt,()=>{pauseAuto();resumeAutoLater()},{passive:true}));
- viewport.addEventListener('mouseenter',pauseAuto);
- viewport.addEventListener('mouseleave',()=>{paused=false;startAuto()});
- viewport.addEventListener('focusout',()=>{setTimeout(()=>{if(!viewport.contains(document.activeElement)){paused=false;startAuto()}},100)});
- let resizeTimer;
- window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{go(Math.min(active,maxIndex()),'auto');startAuto()},150)});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAuto();else{paused=false;startAuto()}});
- if('IntersectionObserver'in window){
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){paused=false;startAuto()}else pauseAuto()},{threshold:.12});
-  observer.observe(teamCarousel);
- }
- const sparkleLayer=document.createElement('div');sparkleLayer.className='team-sparkle-layer';sparkleLayer.setAttribute('aria-hidden','true');
- for(let i=0;i<18;i++){const spark=document.createElement('i');spark.className='team-sparkle';spark.style.setProperty('--sx',(5+(i*37)%90)+'%');spark.style.setProperty('--sy',(7+(i*53)%84)+'%');spark.style.setProperty('--sd',(2.8+(i%5)*1.15)+'s');spark.style.setProperty('--delay',(-((i*7)%19)/3)+'s');sparkleLayer.append(spark)}
- teamCarousel.append(sparkleLayer);
- update();startAuto();
-}</script>
+(function initKingsTeamCarousel(){
+ const boot=()=>{
+  const root=document.querySelector('.team-carousel');
+  if(!root||root.dataset.autoReady==='1')return;
+  const viewport=root.querySelector('.team-carousel-viewport');
+  const track=root.querySelector('.team-carousel-track');
+  const dots=root.querySelector('.team-carousel-dots');
+  const prev=root.querySelector('.team-carousel-prev');
+  const next=root.querySelector('.team-carousel-next');
+  if(!viewport||!track||!dots||!prev||!next)return;
+  const cards=Array.from(track.children).filter(el=>el.classList.contains('team-card'));
+  if(!cards.length)return;
+  root.dataset.autoReady='1';
+  let active=0,timer=null,resume=null,paused=false,visible=false;
+  const perView=()=>innerWidth<=620?1:innerWidth<=900?2:3;
+  const max=()=>Math.max(0,cards.length-perView());
+  const go=(index)=>{
+   active=index>max()?0:Math.max(0,index);
+   const card=cards[active];
+   if(card)viewport.scrollTo({left:Math.max(0,card.offsetLeft),behavior:'smooth'});
+   dots.querySelectorAll('button').forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+   prev.disabled=active===0;next.disabled=active===max();
+  };
+  const stop=()=>{clearInterval(timer);timer=null};
+  const start=()=>{stop();if(paused||!visible||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>go(active>=max()?0:active+1),4200)};
+  const pause=()=>{paused=true;stop();clearTimeout(resume)};
+  const resumeSoon=()=>{pause();resume=setTimeout(()=>{paused=false;start()},7000)};
+  cards.forEach((card,i)=>{
+   const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show team member '+(i+1));
+   dot.addEventListener('click',()=>{go(Math.min(i,max()));resumeSoon()});dots.append(dot);
+  });
+  prev.addEventListener('click',()=>{go(Math.max(0,active-1));resumeSoon()});
+  next.addEventListener('click',()=>{go(active>=max()?0:active+1);resumeSoon()});
+  viewport.addEventListener('scroll',()=>{
+   let nearest=0,dist=Infinity;
+   cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-viewport.scrollLeft);if(d<dist){dist=d;nearest=i}});
+   active=Math.min(nearest,max());
+   dots.querySelectorAll('button').forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+   prev.disabled=active===0;next.disabled=active===max();
+  },{passive:true});
+  ['pointerdown','touchstart','wheel','focusin'].forEach(ev=>viewport.addEventListener(ev,resumeSoon,{passive:true}));
+  viewport.addEventListener('mouseenter',pause);
+  viewport.addEventListener('mouseleave',()=>{paused=false;start()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{paused=false;start()}});
+  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){paused=false;start()}else pause()},{threshold:.08}).observe(root);else{visible=true;start()}
+  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{go(Math.min(active,max()));start()},180)});
+  let layer=root.querySelector('.team-sparkle-layer');
+  if(!layer){layer=document.createElement('div');layer.className='team-sparkle-layer';layer.setAttribute('aria-hidden','true');root.append(layer)}
+  if(!layer.children.length)for(let i=0;i<24;i++){const star=document.createElement('i');star.className='team-sparkle';star.style.setProperty('--sx',(3+(i*41)%94)+'%');star.style.setProperty('--sy',(4+(i*29)%90)+'%');star.style.setProperty('--sd',(2.4+(i%6)*.7)+'s');star.style.setProperty('--delay',(-i*.61)+'s');layer.append(star)}
+  go(0);
+  if(!('IntersectionObserver'in window)){visible=true;start()}
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();</script>
 <script>
 (function(){
  function initTeamProfiles(){
