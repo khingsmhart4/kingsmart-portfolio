@@ -916,6 +916,41 @@ button,a{touch-action:manipulation}
 }
 .team-carousel-track .team-card-sales .team-card-info{opacity:1!important;filter:none!important}
 
+
+/* Restore the original centered team carousel alignment and card proportions. */
+.team-carousel{
+  width:min(calc(100% - 64px),1220px)!important;
+  max-width:1220px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  transform:none!important;
+}
+.team-carousel-viewport{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.team-carousel-track>.team-card{
+  flex:0 0 calc((min(100vw - 64px,1220px) - 36px)/3)!important;
+  width:calc((min(100vw - 64px,1220px) - 36px)/3)!important;
+}
+@media(max-width:900px){
+  .team-carousel{width:calc(100% - 40px)!important}
+  .team-carousel-track>.team-card{
+    flex-basis:calc((100vw - 58px)/2)!important;
+    width:calc((100vw - 58px)/2)!important;
+  }
+}
+@media(max-width:620px){
+  .team-carousel{width:calc(100% - 32px)!important}
+  .team-carousel-track>.team-card{
+    flex-basis:calc(100vw - 32px)!important;
+    width:calc(100vw - 32px)!important;
+  }
+}
 </style>
 </head>
 <body>
