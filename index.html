@@ -1203,7 +1203,8 @@ if(showreel){
     const p=showreel.play();
     if(p&&p.catch)p.catch(()=>{});
   };
-  const enableSound=async()=>{
+  const enableSound=async(event)=>{
+    if(event&&soundToggle&&(event.target===soundToggle||soundToggle.contains(event.target)))return;
     showreel.muted=false;
     showreel.defaultMuted=false;
     showreel.volume=1;
