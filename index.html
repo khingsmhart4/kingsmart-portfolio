@@ -844,6 +844,45 @@ button,a{touch-action:manipulation}
  .service,.work-card,.insight-card,.process-step,.team-card,.live-project,.case-card,.faq-item,.contact-panel,.audit-strip,.growth-card{transition:none!important}
 }
 
+
+/* Refined motion pass: layered reveals, elegant stagger and tactile feedback. */
+:root{--motion-ease:cubic-bezier(.18,.72,.22,1)}
+.motion-enabled .motion-reveal{
+ transition:opacity .78s var(--motion-ease),transform .92s var(--motion-ease),filter .78s ease;
+ transition-delay:var(--motion-delay,0ms);
+ backface-visibility:hidden;
+}
+.motion-enabled .motion-reveal.motion-child{transition-duration:.72s}
+.motion-enabled .motion-reveal.motion-from-left{transform:translate3d(-54px,18px,0) scale(.985)}
+.motion-enabled .motion-reveal.motion-from-right{transform:translate3d(54px,18px,0) scale(.985)}
+.motion-enabled .motion-reveal.motion-zoom{transform:translate3d(0,28px,0) scale(.955)}
+.motion-enabled .motion-reveal.is-visible{transition-delay:var(--motion-delay,0ms)}
+.motion-enabled .section-head.is-visible .eyebrow{animation:goldEyebrowIn .7s .12s both}
+.motion-enabled .section-head.is-visible .section-title{animation:headingLiftIn .85s .08s both}
+.motion-enabled .section-head.is-visible .section-intro{animation:copyFadeIn .8s .2s both}
+.motion-enabled .service,.motion-enabled .work-card,.motion-enabled .team-card,.motion-enabled .insight-card,.motion-enabled .growth-card{transform-origin:50% 70%}
+.motion-enabled .service.is-visible,.motion-enabled .work-card.is-visible,.motion-enabled .team-card.is-visible,.motion-enabled .insight-card.is-visible,.motion-enabled .growth-card.is-visible{animation:cardSettleIn .72s var(--motion-ease) both;animation-delay:var(--motion-delay,0ms)}
+@keyframes goldEyebrowIn{from{opacity:0;letter-spacing:.28em;transform:translateY(8px)}to{opacity:1;letter-spacing:inherit;transform:translateY(0)}}
+@keyframes headingLiftIn{from{opacity:.25;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes copyFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardSettleIn{0%{filter:brightness(.82)}65%{filter:brightness(1.08)}100%{filter:brightness(1)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .service,.work-card,.team-card,.insight-card,.growth-card,.faq-item{transition:transform .42s var(--motion-ease),border-color .35s ease,box-shadow .42s ease}
+ .service:hover,.work-card:hover,.team-card:hover,.insight-card:hover,.growth-card:hover,.faq-item:hover{transform:translate3d(0,-7px,0);border-color:rgba(224,179,91,.75);box-shadow:0 22px 55px rgba(0,0,0,.28)}
+ .service:hover .service-icon,.work-card:hover img,.team-card:hover .team-profile-photo{transition:transform .65s var(--motion-ease)}
+ .service:hover .service-icon{transform:translate3d(0,-3px,0) scale(1.08)}
+ .work-card:hover img,.team-card:hover .team-profile-photo{transform:scale(1.035)}
+}
+@media(max-width:760px){
+ .motion-enabled .motion-reveal{transition-duration:.62s;filter:blur(1.5px)}
+ .motion-enabled .motion-reveal.motion-from-left,.motion-enabled .motion-reveal.motion-from-right{transform:translate3d(0,24px,0) scale(.99)}
+ .motion-enabled .motion-reveal.motion-zoom{transform:translate3d(0,20px,0) scale(.975)}
+ .motion-enabled .motion-reveal.is-visible{filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-enabled .motion-reveal,.motion-enabled .motion-reveal.is-visible{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1343,7 +1382,9 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
    '.section-head','.service','.audit-strip','.work-card','.live-project',
    '.team-showcase','.team-card','.process-step','.about-layout > *',
    '.insight-card','.growth-card','.faq-item','.contact-panel',
-   '.footer-row'
+   '.footer-row','.marquee-row','.live-intro','.live-tour-stage',
+   '.strategy-panel','.testimonial-card','.industry-card',
+   '.partnership-panel','.faq-layout > *','.contact-section .eyebrow'
   ];
   var nodes=[];
   selectors.forEach(function(sel){
