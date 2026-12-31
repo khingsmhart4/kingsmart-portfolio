@@ -1021,7 +1021,7 @@ button,a{touch-action:manipulation}
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a></div></details><a class="nav-cta" href="#contact">Start a conversation ↗</a></nav></div></header>
 <main id="top">
-<section class="cinema" aria-labelledby="cinema-title"><div class="cinema-grid"></div><div class="cinema-content"><div class="cinema-kicker">KINGS DIGITAL AGENCY® — DIGITAL COMMERCE / SHOWREEL</div><h1 id="cinema-title">Beyond the <em>storefront.</em></h1><p class="cinema-sub">We bring design, discoverability and digital growth together to create ecommerce experiences built to move businesses forward.</p><div class="cinema-stage" id="cinemaStage"><video id="agencyShowreel" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/kings-digital-agency-poster.svg" aria-label="Kings Digital Agency cinematic team and brand showreel"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JmrDTZ1DdWELRBUVMddIGlRPHe/08c252ca-ffe1-4eee-ab9d-505393b01027.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-controls" aria-label="Video controls"><button class="video-skip" id="videoBack" type="button" aria-label="Rewind 10 seconds">↶ <span>10s</span></button><button class="video-audio-toggle" id="videoAudioToggle" type="button" aria-label="Mute video" aria-pressed="true"><span aria-hidden="true">🔊</span></button><button class="video-skip" id="videoForward" type="button" aria-label="Forward 10 seconds"><span>10s</span> ↷</button></div><button class="video-play-sound" id="videoPlaySound" type="button" hidden>PLAY WITH SOUND</button></div><div class="cinema-progress"><span></span></div><div class="cinema-controls"><a class="button" href="#live-work">Explore the work ↓</a><button class="video-sound" id="soundToggle" type="button" aria-pressed="false">SOUND: ON</button></div><div class="hero-meta" style="justify-content:center;margin-top:28px"><span>DESIGN</span><span>DISCOVERABILITY</span><span>GROWTH</span></div></div></section>
+<section class="cinema" aria-labelledby="cinema-title"><div class="cinema-grid"></div><div class="cinema-content"><div class="cinema-kicker">KINGS DIGITAL AGENCY® — DIGITAL COMMERCE / SHOWREEL</div><h1 id="cinema-title">Beyond the <em>storefront.</em></h1><p class="cinema-sub">We bring design, discoverability and digital growth together to create ecommerce experiences built to move businesses forward.</p><div class="cinema-stage" id="cinemaStage"><video id="agencyShowreel" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/kings-digital-agency-poster.svg" aria-label="Kings Digital Agency cinematic team and brand showreel"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JmrDTZ1DdWELRBUVMddIGlRPHe/08c252ca-ffe1-4eee-ab9d-505393b01027.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-controls" aria-label="Video controls"><button class="video-skip" id="videoBack" type="button" aria-label="Rewind 10 seconds">↶ <span>10s</span></button><button class="video-audio-toggle" id="videoAudioToggle" type="button" aria-label="Mute video" aria-pressed="true"><span aria-hidden="true">🔊</span></button><button class="video-skip" id="videoForward" type="button" aria-label="Forward 10 seconds"><span>10s</span> ↷</button></div></div><div class="cinema-progress"><span></span></div><div class="cinema-controls"><a class="button" href="#live-work">Explore the work ↓</a><button class="video-sound" id="soundToggle" type="button" aria-pressed="false">SOUND: ON</button></div><div class="hero-meta" style="justify-content:center;margin-top:28px"><span>DESIGN</span><span>DISCOVERABILITY</span><span>GROWTH</span></div></div></section>
 <div class="marquee"><div class="container marquee-row"><div class="marquee-label">PLATFORMS & ECOSYSTEMS</div><div class="platforms"><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>WIX</span><span>KLAVIYO</span><span>GOOGLE</span><span>AI SEARCH</span></div></div></div>
 <section class="section" id="expertise"><div class="container"><div class="section-head"><div><div class="eyebrow">01 / Expertise</div><h2 class="section-title">One store. Connected growth systems. <em>Better decisions.</em></h2></div><p class="section-intro">A coordinated team covering store foundations, search discovery, customer acquisition, conversion and retention. Strategy and implementation are connected to the commercial objective—not treated as isolated services.</p></div><div class="services-scroll-hint"><span>DRAG OR SWIPE TO EXPLORE</span><span aria-hidden="true">← &nbsp; →</span></div><div class="services-grid" aria-label="KINGS DIGITAL AGENCY expertise services">
 <article class="service"><div class="service-no">01 — FOUNDATIONS</div><div class="service-icon">↗</div><h3>Store Audit & Technical SEO</h3><p>Indexing, crawlability, site structure, metadata, broken links, speed signals and technical issues that can limit organic performance.</p><span class="learn">Audit / Diagnose / Prioritize</span></article>
@@ -1201,10 +1201,9 @@ document.querySelectorAll('[data-store-tour]').forEach(windowEl=>{
  // when blocked, present a clear play-with-sound action rather than silently muting.
 const showreel=document.getElementById('agencyShowreel');
 const audioToggle=document.getElementById('videoAudioToggle');
-const playSound=document.getElementById('videoPlaySound');
 const backButton=document.getElementById('videoBack');
 const forwardButton=document.getElementById('videoForward');
-if(showreel&&audioToggle&&playSound&&backButton&&forwardButton){
+if(showreel&&audioToggle&&backButton&&forwardButton){
   showreel.muted=false;
   showreel.defaultMuted=false;
   showreel.volume=1;
@@ -1221,8 +1220,8 @@ if(showreel&&audioToggle&&playSound&&backButton&&forwardButton){
     showreel.defaultMuted=false;
     showreel.volume=1;
     const p=showreel.play();
-    if(p&&p.then)p.then(()=>{playSound.hidden=true;syncAudio();}).catch(()=>{playSound.hidden=false;syncAudio();});
-    else{playSound.hidden=true;syncAudio();}
+    if(p&&p.catch)p.catch(()=>{});
+    syncAudio();
   };
   audioToggle.addEventListener('click',()=>{
     showreel.muted=!showreel.muted;
@@ -1230,7 +1229,6 @@ if(showreel&&audioToggle&&playSound&&backButton&&forwardButton){
     if(!showreel.muted)tryPlayWithSound();
     syncAudio();
   });
-  playSound.addEventListener('click',tryPlayWithSound);
   const seekBy=seconds=>{
     if(!Number.isFinite(showreel.duration))return;
     showreel.currentTime=Math.max(0,Math.min(showreel.duration,showreel.currentTime+seconds));
@@ -1238,7 +1236,6 @@ if(showreel&&audioToggle&&playSound&&backButton&&forwardButton){
   backButton.addEventListener('click',()=>seekBy(-10));
   forwardButton.addEventListener('click',()=>seekBy(10));
   showreel.addEventListener('volumechange',syncAudio);
-  showreel.addEventListener('playing',()=>{playSound.hidden=true;});
   showreel.addEventListener('error',()=>console.error('Kings Digital Agency showreel failed to load.'));
   syncAudio();
   tryPlayWithSound();
