@@ -1071,6 +1071,29 @@ button,a{touch-action:manipulation}
 @media(max-width:760px){.industry-detail{grid-template-columns:1fr;gap:22px;padding:20px}.industry-detail-visual{order:2}.industry-fashion-art{height:auto;aspect-ratio:16/9;max-height:none;width:100%}.industry-copy .industry-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.industry-copy .industry-tags span{min-height:72px}}
 
 </style>
+<style id="industry-full-image-fit-v1">
+/* Keep every industry visual fully visible inside its own column. */
+#industries .industry-choice{overflow:hidden}
+#industries .industry-choice:before{
+  background-size:400% 100% !important;
+  background-repeat:no-repeat !important;
+  transform:none;
+}
+#industries .industry-choice:hover:before,
+#industries .industry-choice[aria-pressed="true"]:before{
+  transform:scale(1.015);
+}
+#industries .industry-detail-visual{min-width:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#industries .industry-fashion-art{
+  display:block;width:100%;height:auto!important;max-height:none!important;
+  aspect-ratio:3 / 2;object-fit:contain!important;object-position:center!important;
+  background:#090a0b;border-radius:9px;
+}
+@media(max-width:760px){
+  #industries .industry-detail-visual{width:100%}
+  #industries .industry-fashion-art{aspect-ratio:16 / 10;object-fit:contain!important}
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a></div></details><a class="nav-cta" href="#contact">Start a conversation ↗</a></nav></div></header>
