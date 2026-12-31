@@ -1008,14 +1008,6 @@ button,a{touch-action:manipulation}
 .video-audio-toggle:focus-visible{outline:2px solid #f2dfb5;outline-offset:3px}
 @media(max-width:620px){.video-audio-toggle{width:42px;height:42px;right:12px;bottom:12px}}
 
-/* Accessible showreel controls */
-.video-controls{position:absolute;z-index:6;right:clamp(14px,2.5vw,30px);bottom:clamp(14px,2.5vw,30px);display:flex;align-items:center;gap:8px}
-.video-controls .video-audio-toggle,.video-skip{position:static;width:46px;height:46px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(228,208,165,.75);border-radius:50%;background:rgba(8,9,11,.82);color:#f2dfb5;font-size:18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.video-skip{font-size:18px}.video-skip span{font-size:10px;font-weight:700;letter-spacing:-.03em}
-.video-controls button:focus-visible,.video-play-sound:focus-visible{outline:2px solid #f2dfb5;outline-offset:3px}
-.video-play-sound{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);padding:15px 22px;border:1px solid #e8c77f;border-radius:999px;background:rgba(8,9,11,.88);color:#f5dfae;font-size:11px;font-weight:700;letter-spacing:.13em;cursor:pointer;backdrop-filter:blur(12px)}
-.video-play-sound[hidden]{display:none}
-@media(max-width:620px){.video-controls{right:12px;bottom:12px;gap:6px}.video-controls .video-audio-toggle,.video-skip{width:42px;height:42px}.video-play-sound{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1197,8 +1189,7 @@ document.querySelectorAll('[data-store-tour]').forEach(windowEl=>{
  observer.observe(windowEl);
  window.addEventListener('resize',()=>{const wasPaused=paused;stop();measure();if(wasPaused)setPaused(true)});
 });
-// Showreel playback: request sound-on autoplay first. Browsers may block audible autoplay;
- // when blocked, present a clear play-with-sound action rather than silently muting.
+// Showreel playback: automatically request audible playback without displaying a sound prompt.
 const showreel=document.getElementById('agencyShowreel');
 const audioToggle=document.getElementById('videoAudioToggle');
 const backButton=document.getElementById('videoBack');
@@ -1215,18 +1206,14 @@ if(showreel&&audioToggle&&backButton&&forwardButton){
     audioToggle.setAttribute('aria-label',muted?'Turn video sound on':'Mute video');
     audioToggle.innerHTML=muted?'<span aria-hidden="true">🔇</span>':'<span aria-hidden="true">🔊</span>';
   };
-  const tryPlayWithSound=()=>{
-    showreel.muted=false;
-    showreel.defaultMuted=false;
-    showreel.volume=1;
-    const p=showreel.play();
-    if(p&&p.catch)p.catch(()=>{});
-    syncAudio();
-  };
   audioToggle.addEventListener('click',()=>{
     showreel.muted=!showreel.muted;
     showreel.defaultMuted=showreel.muted;
-    if(!showreel.muted)tryPlayWithSound();
+    if(!showreel.muted){
+      showreel.volume=1;
+      const p=showreel.play();
+      if(p&&p.catch)p.catch(()=>{});
+    }
     syncAudio();
   });
   const seekBy=seconds=>{
@@ -1238,7 +1225,8 @@ if(showreel&&audioToggle&&backButton&&forwardButton){
   showreel.addEventListener('volumechange',syncAudio);
   showreel.addEventListener('error',()=>console.error('Kings Digital Agency showreel failed to load.'));
   syncAudio();
-  tryPlayWithSound();
+  const autoplay=showreel.play();
+  if(autoplay&&autoplay.catch)autoplay.catch(()=>{});
 }
 
 function setupCarousel(shell,key){const viewport=shell.querySelector('.carousel-viewport'),track=shell.querySelector('.carousel-track'),slides=[...track.querySelectorAll(':scope > article')],dots=shell.querySelector('[data-dots]'),prev=shell.querySelector('[data-prev]'),next=shell.querySelector('[data-next]'),count=shell.querySelector('[data-count]');if(!slides.length)return;let i=0;const visible=()=>key==='live'?1:matchMedia('(max-width:620px)').matches?1:matchMedia('(max-width:900px)').matches?2:3;const max=()=>Math.max(0,slides.length-visible());slides.forEach((_,n)=>{const b=document.createElement('button');b.className='carousel-dot';b.type='button';b.setAttribute('aria-label','Go to slide '+(n+1));b.addEventListener('click',()=>{i=Math.min(n,max());draw()});dots.append(b)});function draw(){i=Math.min(i,max());const gap=parseFloat(getComputedStyle(track).gap)||0,w=slides[0].getBoundingClientRect().width;track.style.transform='translateX(-'+i*(w+gap)+'px)';[...dots.children].forEach((d,n)=>d.setAttribute('aria-current',String(n===i)));prev.disabled=i===0;next.disabled=i===max();count.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}prev.addEventListener('click',()=>{i=Math.max(0,i-1);draw()});next.addEventListener('click',()=>{i=Math.min(max(),i+1);draw()});let x=0;viewport.addEventListener('touchstart',e=>{x=e.touches[0].clientX;pauseAuto()},{passive:true});viewport.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45){i=Math.max(0,Math.min(max(),i+(dx<0?1:-1)));draw()}resumeAuto()},{passive:true});window.addEventListener('resize',draw);let autoTimer=null;const autoStep=()=>{if(max()<1)return;i=(key==='clients')?(i<=0?max():i-1):(i>=max()?0:i+1);draw()};const pauseAuto=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null}};const resumeAuto=()=>{if(key==='live'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;pauseAuto();autoTimer=setInterval(autoStep,key==='clients'?5200:5600)};shell.addEventListener('mouseenter',pauseAuto);shell.addEventListener('mouseleave',resumeAuto);shell.addEventListener('focusin',pauseAuto);shell.addEventListener('focusout',resumeAuto);draw();resumeAuto()}document.querySelectorAll('.live-carousel').forEach(s=>setupCarousel(s,'live'));document.querySelectorAll('.proof-category .carousel-shell').forEach((s,i)=>setupCarousel(s,i===0?'clients':'sales'));
