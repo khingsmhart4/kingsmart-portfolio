@@ -947,13 +947,59 @@ button,a{touch-action:manipulation}
 }
 
 
-/* Clean video-only hero: no captions, controls, progress UI or text overlays. */
-.cinema{position:relative!important;height:100svh!important;height:100dvh!important;min-height:520px!important;overflow:hidden!important;background:#030405!important}
-.cinema-content{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;min-height:0!important;height:100%!important;margin:0!important;padding:0!important;display:block!important;z-index:1!important}
+/* Responsive video-only hero: preserve the complete 16:9 frame on desktop and mobile. */
+.cinema{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  padding:0!important;
+  background:#030405!important;
+}
+.cinema-content{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
 .cinema-content>:not(.cinema-stage){display:none!important}
-.cinema-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;box-shadow:none!important;background:#030405!important;z-index:1!important}
-.cinema-stage video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center center!important}
+.cinema-stage{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:#030405!important;
+}
+.cinema-stage video{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#030405!important;
+}
 .cinema-stage:after{display:none!important;content:none!important}
+@media(max-width:760px){
+  .cinema,.cinema-content{width:100%!important;min-height:0!important;height:auto!important}
+  .cinema-stage{width:100%!important;aspect-ratio:16 / 9!important}
+  .cinema-stage video{object-fit:contain!important}
+}
 
 </style>
 </head>
