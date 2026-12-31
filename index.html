@@ -1094,6 +1094,120 @@ button,a{touch-action:manipulation}
   #industries .industry-fashion-art{aspect-ratio:16 / 10;object-fit:contain!important}
 }
 </style>
+<style id="industry-feature-cards-v2">
+/* Premium capability cards and edge-to-edge industry artwork. */
+#industries .industry-copy .industry-tags{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:30px;
+}
+#industries .industry-copy .industry-tags span{
+  position:relative;
+  isolation:isolate;
+  min-height:108px;
+  align-items:flex-start;
+  justify-content:center;
+  text-align:left;
+  padding:17px 42px 16px 76px;
+  gap:7px;
+  overflow:hidden;
+  border:1px solid rgba(191,151,79,.56);
+  border-radius:13px;
+  background:
+    radial-gradient(circle at 0% 0%,rgba(222,174,83,.17),transparent 56%),
+    linear-gradient(145deg,#211b12 0%,#121315 58%,#0d0e10 100%);
+  box-shadow:inset 0 1px 0 rgba(255,232,181,.12),0 10px 25px rgba(0,0,0,.22);
+  color:#f0e4c9;
+  font:600 12px/1.35 var(--sans);
+  letter-spacing:.015em;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
+}
+#industries .industry-copy .industry-tags span:before{
+  position:absolute;
+  left:14px;top:50%;
+  transform:translateY(-50%);
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  border:1px solid rgba(218,174,91,.58);
+  border-radius:11px;
+  background:linear-gradient(145deg,#3a2b12,#17130d);
+  color:#f2c56e;
+  font:25px/1 Arial,sans-serif;
+  text-shadow:0 0 16px rgba(255,190,75,.4);
+  box-shadow:0 0 20px rgba(198,147,57,.12),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#industries .industry-copy .industry-tags span:after{
+  content:'↗';
+  position:absolute;right:13px;top:50%;
+  transform:translateY(-50%);
+  width:25px;height:25px;display:grid;place-items:center;
+  border-radius:50%;background:#e7b957;color:#17120a;
+  font:700 14px/1 var(--sans);
+  box-shadow:0 0 16px rgba(231,185,87,.2);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+#industries .industry-copy .industry-tags span:nth-child(1):before{content:'▱'}
+#industries .industry-copy .industry-tags span:nth-child(2):before{content:'▤'}
+#industries .industry-copy .industry-tags span:nth-child(3):before{content:'◇'}
+#industries .industry-copy .industry-tags span:nth-child(4):before{content:'▥'}
+#industries .industry-copy .industry-tags span:nth-child(1){--card-glow:rgba(222,174,83,.2)}
+#industries .industry-copy .industry-tags span:nth-child(2){--card-glow:rgba(201,169,110,.18)}
+#industries .industry-copy .industry-tags span:nth-child(3){--card-glow:rgba(220,169,79,.18)}
+#industries .industry-copy .industry-tags span:nth-child(4){--card-glow:rgba(229,186,91,.2)}
+#industries .industry-copy .industry-tags span:hover{
+  transform:translateY(-5px);
+  border-color:#e8bd69;
+  background:radial-gradient(circle at 0% 0%,var(--card-glow),transparent 60%),linear-gradient(145deg,#302313,#121315 70%);
+  box-shadow:inset 0 1px 0 rgba(255,235,193,.2),0 16px 34px rgba(0,0,0,.35),0 0 22px var(--card-glow);
+}
+#industries .industry-copy .industry-tags span:hover:after{
+  transform:translateY(-50%) rotate(45deg);
+  box-shadow:0 0 22px rgba(231,185,87,.42);
+}
+#industries .industry-detail-visual{
+  align-self:stretch;
+  min-height:100%;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  overflow:hidden;
+  border:1px solid rgba(191,151,79,.42);
+  border-radius:10px;
+  background:#14110c;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+}
+#industries .industry-fashion-art{
+  display:block;
+  width:100%;
+  height:100%!important;
+  min-height:420px;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#14110c;
+  box-shadow:none!important;
+}
+@media(max-width:1050px){
+  #industries .industry-copy .industry-tags span{min-height:94px;padding-left:66px;padding-right:35px}
+  #industries .industry-copy .industry-tags span:before{left:11px;width:42px;height:42px}
+  #industries .industry-fashion-art{min-height:360px}
+}
+@media(max-width:760px){
+  #industries .industry-copy .industry-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px}
+  #industries .industry-copy .industry-tags span{min-height:88px;padding:13px 30px 13px 55px;font-size:11px}
+  #industries .industry-copy .industry-tags span:before{left:9px;width:36px;height:36px;font-size:20px}
+  #industries .industry-copy .industry-tags span:after{right:7px;width:19px;height:19px;font-size:11px}
+  #industries .industry-detail-visual{min-height:0}
+  #industries .industry-fashion-art{width:100%;height:auto!important;min-height:0;aspect-ratio:4 / 3!important;object-fit:cover!important;object-position:center 45%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #industries .industry-copy .industry-tags span,
+  #industries .industry-copy .industry-tags span:after{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a></div></details><a class="nav-cta" href="#contact">Start a conversation ↗</a></nav></div></header>
