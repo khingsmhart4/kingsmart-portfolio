@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 865" role="img" aria-labelledby="title desc">
+<title id="title">Kings Digital Agency official logo</title><desc id="desc">Gold crown above a metallic K encircled by a gold orbit, with Kings Digital Agency and Ecommerce Shopify Growth wordmark.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#17140e"/><stop offset=".72" stop-color="#08090b"/><stop offset="1" stop-color="#050607"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".32" stop-color="#f1c66d"/><stop offset=".68" stop-color="#9a6826"/><stop offset="1" stop-color="#f8d88e"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#d9d9d8"/><stop offset="1" stop-color="#8e9297"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1536" height="865" fill="url(#bg)"/>
+<circle cx="768" cy="390" r="350" fill="none" stroke="#c79a50" stroke-opacity=".28" stroke-width="2"/>
+<ellipse cx="768" cy="420" rx="520" ry="350" transform="rotate(-17 768 420)" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".45"/>
+<ellipse cx="768" cy="738" rx="420" ry="26" fill="#d49a3f" opacity=".18" filter="url(#glow)"/>
+<g transform="translate(0 4)">
+ <path d="M642 242 L660 136 L725 191 L768 100 L811 191 L876 136 L894 242 Z" fill="url(#gold)" stroke="#6c481c" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M638 246 Q768 300 898 246 L884 277 Q768 326 652 277 Z" fill="url(#gold)" stroke="#6c481c" stroke-width="6"/>
+ <path d="M655 320 L655 554 L727 554 L727 458 L815 554 L907 554 L785 424 L902 320 L812 320 L727 399 L727 320 Z" fill="url(#silver)" stroke="#858585" stroke-width="3"/>
+ <ellipse cx="768" cy="434" rx="272" ry="76" transform="rotate(-16 768 434)" fill="none" stroke="#6b471c" stroke-width="28"/>
+ <ellipse cx="768" cy="422" rx="272" ry="76" transform="rotate(-16 768 422)" fill="none" stroke="url(#gold)" stroke-width="23"/>
+</g>
+<text x="768" y="672" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="700" letter-spacing="-3" fill="#f4f0e8">Kings <tspan fill="url(#gold)">Digital Agency</tspan></text>
+<path d="M330 735 H1206" stroke="url(#gold)" stroke-width="2" opacity=".8"/>
+<text x="768" y="785" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" letter-spacing="11" fill="#f0e8d7">E C O M M E R C E  |  S H O P I F Y  |  G R O W T H</text>
+</svg>
