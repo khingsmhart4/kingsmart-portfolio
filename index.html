@@ -1474,6 +1474,54 @@ button,a{touch-action:manipulation}
  #partnership .partner-amount-control{width:100%!important;max-width:100%!important;grid-template-columns:88px minmax(0,1fr)!important}
 }
 </style>
+
+<style id="partnership-currency-layout-fix-v3">
+/* Rebuild the amount row as a full-width control: label above, currency prefix + amount below. */
+#partnership .partner-calc{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:12px!important;
+ width:100%!important;
+}
+#partnership .partner-calc>label{
+ display:block!important;
+ width:100%!important;
+}
+#partnership .partner-amount-control{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:stretch!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ min-height:54px!important;
+ flex:1 1 auto!important;
+ box-sizing:border-box!important;
+}
+#partnership .partner-amount-control select{
+ display:block!important;
+ flex:0 0 88px!important;
+ width:88px!important;
+ min-width:88px!important;
+ max-width:88px!important;
+ height:auto!important;
+}
+#partnership .partner-amount-control input{
+ display:block!important;
+ flex:1 1 0%!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:auto!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:760px){
+ #partnership .partner-calc{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ #partnership .partner-amount-control{width:100%!important;max-width:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
