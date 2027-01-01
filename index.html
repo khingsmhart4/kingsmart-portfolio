@@ -357,8 +357,8 @@ footer{border-top:1px solid var(--line);padding:27px 0;color:#85878b;font-size:1
 .performance-category .proof-category-head p{max-width:420px;line-height:1.75}
 .performance-category .proof-track{gap:22px}
 .performance-category .proof-track .proof-card{flex:0 0 calc((100% - 22px)/2);border-color:#514631}
-.performance-category .proof-video-media{position:relative;aspect-ratio:16/9;height:auto;min-height:0;background:#030405}
-.performance-category .proof-video-media iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.performance-category .proof-video-media{position:relative;display:block;width:100%;max-width:none;min-width:0;height:auto;min-height:0;aspect-ratio:16/9;margin:0;background:#030405;overflow:hidden}
+.performance-category .proof-video-media iframe{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:100%;min-height:100%;border:0}
 .performance-category .proof-info{padding:22px 24px 24px}
 .performance-category .proof-info h4{font-size:clamp(19px,2vw,24px)}
 .performance-category .proof-info p{max-width:none;line-height:1.65}
