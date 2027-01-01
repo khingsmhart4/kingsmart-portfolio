@@ -1624,6 +1624,100 @@ button,a{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){#live-work .showroom-view-button,#live-work .showroom-device-button{transition:none!important}}
 </style>
+
+<style id="live-storefront-showroom-premium-v3">
+/* Premium editorial showroom — isolated to the live storefront section. */
+#live-work.live-showroom{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(76px,9vw,132px);padding-bottom:clamp(82px,10vw,145px);background:radial-gradient(ellipse at 82% 16%,rgba(177,139,76,.105),transparent 31%),radial-gradient(ellipse at 4% 58%,rgba(177,139,76,.055),transparent 27%),#090a0c}
+#live-work:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(90deg,transparent 49.9%,rgba(201,169,110,.09) 50%,transparent 50.1%);background-size:180px 100%}
+#live-work .container{position:relative}
+#live-work .showroom-intro{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.55fr);align-items:end;gap:50px;margin-bottom:clamp(36px,5vw,64px);padding-bottom:30px;border-bottom:1px solid rgba(201,169,110,.25)}
+#live-work .showroom-intro:after{content:"";position:absolute;bottom:-1px;left:0;width:92px;height:2px;background:var(--gold2)}
+#live-work .showroom-intro .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:10px;letter-spacing:.2em}
+#live-work .showroom-intro .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold2)}
+#live-work .showroom-intro .section-title{max-width:780px;margin-top:18px;font-size:clamp(42px,6.2vw,82px);line-height:.98;letter-spacing:-.075em}
+#live-work .showroom-intro .section-title em{display:block;color:var(--gold2);font-style:normal}
+#live-work .showroom-intro p{max-width:390px;margin:0 0 4px;color:#a5a39d;font-size:13px;line-height:1.95}
+#live-work .showroom-layout{display:flex;flex-direction:column;gap:23px}
+#live-work .showroom-sidebar{order:1;width:100%;padding:0;border:0;background:transparent}
+#live-work .showroom-sidebar-top{align-items:center;padding:0 0 12px;border:0}
+#live-work .showroom-sidebar .demo-label{padding:0;background:none;color:#e0d4bd;font:9px var(--mono);letter-spacing:.17em}
+#live-work .showroom-total{color:#77736b;font-size:9px;letter-spacing:.16em}
+#live-work .showroom-project-list{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#live-work .showroom-project{min-height:94px;grid-template-columns:25px minmax(0,1fr) 14px;grid-template-rows:auto 1fr;align-content:start;gap:10px 7px;padding:14px 11px 12px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
+#live-work .showroom-project:hover{transform:translateY(-3px);border-color:rgba(201,169,110,.48);background:linear-gradient(145deg,rgba(201,169,110,.12),rgba(255,255,255,.02))}
+#live-work .showroom-project.is-active{padding-left:11px;border-color:var(--gold2);background:linear-gradient(145deg,rgba(201,169,110,.19),rgba(201,169,110,.045));box-shadow:inset 0 0 0 1px rgba(201,169,110,.12),0 12px 35px rgba(0,0,0,.2)}
+#live-work .showroom-project-no{grid-row:1;color:var(--gold2);font-size:9px}
+#live-work .showroom-project-name{grid-column:1/3;grid-row:2;align-self:end;font-size:clamp(11px,1vw,14px);line-height:1.2;white-space:normal}
+#live-work .showroom-project-category{grid-column:1/4;grid-row:3;font-size:7px;line-height:1.35;letter-spacing:.1em}
+#live-work .showroom-project-arrow{grid-column:3;grid-row:1;justify-self:end;font-size:14px}
+#live-work .showroom-disclaimer{margin:11px 0 0;color:#77736c;font-size:9px;letter-spacing:.015em}
+#live-work .showroom-main{order:2;min-width:0;padding:clamp(18px,2.5vw,30px);border:1px solid rgba(201,169,110,.28);background:linear-gradient(145deg,rgba(24,25,27,.98),rgba(12,13,15,.99));box-shadow:0 34px 100px rgba(0,0,0,.42);position:relative}
+#live-work .showroom-main:before{content:"";position:absolute;top:-1px;left:28px;width:90px;height:2px;background:var(--gold2)}
+#live-work .showroom-project-heading{align-items:center;gap:28px;margin-bottom:23px}
+#live-work .showroom-active-category{font-size:9px;letter-spacing:.2em;color:var(--gold2)}
+#live-work .showroom-project-heading h3{margin:9px 0 7px;font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.065em}
+#live-work .showroom-project-heading p{max-width:520px;color:#999994;font-size:12px;line-height:1.7}
+#live-work .showroom-visit{padding:14px 17px;border-color:rgba(201,169,110,.65);background:linear-gradient(135deg,rgba(201,169,110,.16),rgba(201,169,110,.035));color:#e6d2aa;font-size:9px;letter-spacing:.12em;white-space:nowrap}
+#live-work .showroom-visit:hover{background:var(--gold2);color:#17130d;border-color:var(--gold2)}
+#live-work .showroom-browser{padding:0;border:1px solid #4a4842;background:#08090b;box-shadow:0 20px 55px rgba(0,0,0,.36)}
+#live-work .showroom-browser-bar{height:46px;padding:0 15px;gap:13px;border-bottom:1px solid #ffffff12}
+#live-work .showroom-browser-dots{gap:6px}
+#live-work .showroom-browser-dots i{width:8px;height:8px;background:#55565a}
+#live-work .showroom-browser-dots i:first-child{background:#a36d5b}
+#live-work .showroom-browser-dots i:nth-child(2){background:#b69a60}
+#live-work .showroom-browser-dots i:nth-child(3){background:#66816b}
+#live-work .showroom-address{max-width:520px;border:1px solid #343438;background:#111214;padding:8px 13px;color:#b6b2aa;font-size:9px}
+#live-work .showroom-browser-tag{color:#9a855f;letter-spacing:.16em}
+#live-work .showroom-viewbar{min-height:52px;margin:0;padding:8px 14px;border-bottom:1px solid #1d1e20;background:#101113}
+#live-work .showroom-view-modes,#live-work .showroom-device-modes{gap:4px}
+#live-work .showroom-view-button,#live-work .showroom-device-button{padding:9px 13px;border:1px solid transparent;background:transparent;color:#85858a;font-size:8px;letter-spacing:.13em}
+#live-work .showroom-view-button:hover,#live-work .showroom-device-button:hover{color:#eee2c9}
+#live-work .showroom-view-button.is-active,#live-work .showroom-device-button.is-active{border-color:rgba(201,169,110,.42);background:rgba(201,169,110,.11);color:#e4c58e}
+#live-work .showroom-screen{height:clamp(500px,56vw,720px);border:0;background:#e9e7e2;scrollbar-color:#9a8056 #242424}
+#live-work .showroom-live-stage{min-height:100%;background:radial-gradient(ellipse at center,#dedbd4,#c9c6bf)}
+#live-work .showroom-live-scaler{box-shadow:0 18px 60px rgba(0,0,0,.22)}
+#live-work .showroom-toolbar{align-items:center;padding:14px 14px 13px;background:#101113;border-top:1px solid #ffffff12}
+#live-work .showroom-tour-controls{gap:6px}
+#live-work .showroom-control{padding:10px 12px;border-color:#383735;background:#171819;color:#bcb8af;font-size:8px;letter-spacing:.1em}
+#live-work .showroom-control:hover:not(:disabled){border-color:var(--gold2);background:rgba(201,169,110,.12);color:#ecd7ae}
+#live-work .showroom-play{border-color:#9b8052;background:linear-gradient(135deg,rgba(201,169,110,.18),rgba(201,169,110,.04));color:#e7ce9e}
+#live-work .showroom-progress-wrap{max-width:310px}
+#live-work .showroom-progress-wrap>span{font-size:8px;letter-spacing:.12em}
+#live-work .showroom-progress{height:3px;background:#343331}
+#live-work .showroom-progress i{background:linear-gradient(90deg,#8c6d3f,#e5c78e)}
+#live-work .showroom-foot{padding:13px 2px 0;color:#77736b;font-size:8px;letter-spacing:.14em}
+@media(max-width:1050px){
+ #live-work .showroom-project-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #live-work .showroom-project{min-height:85px}
+}
+@media(max-width:760px){
+ #live-work .showroom-intro{grid-template-columns:1fr;gap:18px}
+ #live-work .showroom-intro .section-title{font-size:clamp(40px,10vw,62px)}
+ #live-work .showroom-intro p{max-width:560px}
+ #live-work .showroom-project-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #live-work .showroom-project{min-height:78px;padding:12px 10px}
+ #live-work .showroom-project.is-active{padding-left:10px}
+ #live-work .showroom-project-heading{align-items:flex-start;flex-direction:column;gap:14px}
+ #live-work .showroom-main{padding:14px}
+ #live-work .showroom-screen{height:500px}
+ #live-work .showroom-toolbar{align-items:flex-start;flex-direction:column}
+ #live-work .showroom-progress-wrap{width:100%;max-width:none}
+}
+@media(max-width:480px){
+ #live-work.live-showroom{padding-top:70px;padding-bottom:78px}
+ #live-work .showroom-project-category{font-size:6px}
+ #live-work .showroom-project-name{font-size:12px}
+ #live-work .showroom-browser-bar{height:40px;padding:0 9px;gap:8px}
+ #live-work .showroom-browser-tag{display:none}
+ #live-work .showroom-viewbar{align-items:flex-start;flex-direction:column;gap:8px;padding:9px}
+ #live-work .showroom-view-button,#live-work .showroom-device-button{padding:8px 9px}
+ #live-work .showroom-screen{height:450px}
+ #live-work .showroom-foot{flex-direction:column;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #live-work .showroom-project,#live-work .showroom-view-button,#live-work .showroom-device-button,#live-work .showroom-visit{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
