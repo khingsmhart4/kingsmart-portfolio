@@ -1599,6 +1599,31 @@ button,a{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){.showroom-project,.showroom-project-arrow,.showroom-visit,.showroom-control{transition:none!important}}
 </style>
+
+<style id="live-storefront-showroom-v2">
+#live-work .showroom-viewbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
+#live-work .showroom-view-modes,#live-work .showroom-device-modes{display:flex;gap:5px;flex-wrap:wrap}
+#live-work .showroom-view-button,#live-work .showroom-device-button{border:1px solid #393b3f;background:#101215;color:#929397;padding:9px 12px;font:8px var(--mono);letter-spacing:.1em;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+#live-work .showroom-view-button.is-active,#live-work .showroom-device-button.is-active{border-color:#9b8052;background:#211b11;color:var(--gold2)}
+#live-work .showroom-screen{position:relative;display:block;overflow:auto;background:#e9e7e2;scrollbar-gutter:stable}
+#live-work .showroom-live-stage{display:none;position:relative;min-height:100%;width:100%;overflow:auto;background:linear-gradient(145deg,#eeece7,#d8d5ce);scrollbar-width:thin}
+#live-work .showroom-screen.showroom-live-mode .showroom-live-stage{display:block}
+#live-work .showroom-screen.showroom-live-mode .showroom-capture{display:none!important}
+#live-work .showroom-screen.showroom-capture-mode .showroom-live-stage{display:none}
+#live-work .showroom-live-scaler{position:relative;overflow:hidden;background:#fff;box-shadow:0 8px 28px #0002}
+#live-work .showroom-live-scaler iframe{display:block;max-width:none;border:0;background:#fff}
+#live-work .showroom-screen.showroom-live-mode{overflow:auto}
+#live-work .showroom-screen.showroom-capture-mode{overflow-y:auto}
+#live-work .showroom-screen.showroom-capture-mode .showroom-capture{width:100%;height:auto;min-height:100%;object-fit:contain;object-position:top center}
+#live-work .showroom-toolbar{gap:14px}
+#live-work .showroom-play:disabled{opacity:.3}
+@media(max-width:620px){
+ #live-work .showroom-viewbar{align-items:flex-start;flex-direction:column}
+ #live-work .showroom-view-button,#live-work .showroom-device-button{padding:9px 10px}
+ #live-work .showroom-screen{height:470px}
+}
+@media(prefers-reduced-motion:reduce){#live-work .showroom-view-button,#live-work .showroom-device-button{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
@@ -1633,11 +1658,16 @@ button,a{touch-action:manipulation}
    <div class="showroom-project-heading"><div><div class="showroom-active-category" id="showroomCategory">01 / FASHION & INTIMATES</div><h3 id="showroomTitle">Bare Necessities</h3><p id="showroomDescription">Explore the live ecommerce experience, from category discovery to product presentation.</p></div><a class="showroom-visit" id="showroomVisit" href="https://www.barenecessities.com/" target="_blank" rel="noopener noreferrer">VISIT LIVE STORE <span>↗</span></a></div>
    <div class="showroom-browser">
     <div class="showroom-browser-bar"><div class="showroom-browser-dots"><i></i><i></i><i></i></div><div class="showroom-address"><span class="showroom-lock">↗</span><span id="showroomDomain">www.barenecessities.com</span></div><span class="showroom-browser-tag">STOREFRONT PREVIEW</span></div>
-    <div class="showroom-screen" id="showroomScreen" tabindex="0" role="region" aria-label="Scrollable full-page storefront capture">
-     <img id="showroomCapture" class="showroom-capture" src="assets/storefronts/bare-necessities-full.jpg" alt="Full-page storefront capture of Bare Necessities" loading="eager" decoding="async">
-     <div class="showroom-image-error" id="showroomImageError" hidden><span>CAPTURE UNAVAILABLE</span><strong>This storefront preview could not be loaded.</strong><p>Try opening the live store using the link above.</p></div>
+    <div class="showroom-viewbar">
+     <div class="showroom-view-modes" role="group" aria-label="Preview source"><button type="button" class="showroom-view-button is-active" data-preview-mode="live" aria-pressed="true">LIVE WEBSITE</button><button type="button" class="showroom-view-button" data-preview-mode="capture" aria-pressed="false">CAPTURE</button></div>
+     <div class="showroom-device-modes" role="group" aria-label="Preview viewport"><button type="button" class="showroom-device-button is-active" data-preview-device="desktop" aria-pressed="true">DESKTOP</button><button type="button" class="showroom-device-button" data-preview-device="mobile" aria-pressed="false">MOBILE</button></div>
     </div>
-    <div class="showroom-toolbar"><div class="showroom-tour-controls"><button type="button" class="showroom-control showroom-play" id="showroomPlay">▶ START WALKTHROUGH</button><button type="button" class="showroom-control" id="showroomPause" disabled>Ⅱ PAUSE</button><button type="button" class="showroom-control" id="showroomReplay">↺ REPLAY</button></div><div class="showroom-progress-wrap"><span id="showroomStatus">SCROLL TO EXPLORE</span><div class="showroom-progress"><i id="showroomProgress"></i></div></div></div>
+    <div class="showroom-screen showroom-live-mode" id="showroomScreen" tabindex="0" role="region" aria-label="Interactive storefront preview">
+     <div class="showroom-live-stage" id="showroomLiveStage"><div class="showroom-live-scaler" id="showroomLiveScaler"><iframe id="showroomLiveFrame" title="Live storefront preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div></div>
+     <img id="showroomCapture" class="showroom-capture" src="assets/storefronts/bare-necessities-full.jpg" alt="Full-page storefront capture of Bare Necessities" loading="lazy" decoding="async">
+     <div class="showroom-image-error" id="showroomImageError" hidden><span>CAPTURE UNAVAILABLE</span><strong>No saved capture is available for this storefront.</strong><p>Switch to Live Website or open the store directly.</p></div>
+    </div>
+    <div class="showroom-toolbar"><div class="showroom-tour-controls"><button type="button" class="showroom-control showroom-play" id="showroomPlay">▶ START WALKTHROUGH</button><button type="button" class="showroom-control" id="showroomPause" disabled>Ⅱ PAUSE</button><button type="button" class="showroom-control" id="showroomReplay">↺ REPLAY</button></div><div class="showroom-progress-wrap"><span id="showroomStatus">LOADING LIVE WEBSITE</span><div class="showroom-progress"><i id="showroomProgress"></i></div></div></div>
    </div>
    <div class="showroom-foot"><span>FULL-PAGE VISUAL CAPTURE</span><span>USE SCROLL OR WALKTHROUGH CONTROLS TO EXPLORE</span></div>
   </div>
@@ -1740,7 +1770,7 @@ const homeCompareRange=document.getElementById('compareRange');if(homeCompareRan
 // Reveal sections on scroll; respect reduced-motion preferences.
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-// Interactive storefront showroom: genuine local captures, manual scroll and optional guided walkthrough.
+// Interactive storefront showroom: live site iframe with responsive viewport controls and capture fallback.
 (function(){
  const records=[
   {name:"Bare Necessities",category:"01 / FASHION & INTIMATES",description:"Explore the live ecommerce experience, from category discovery to product presentation.",domain:"www.barenecessities.com",url:"https://www.barenecessities.com/",image:"assets/storefronts/bare-necessities-full.jpg"},
@@ -1751,28 +1781,67 @@ document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
   {name:"Pinpoint Journal",category:"06 / LEARNING & ACTIVITIES",description:"A digital storefront for printable activities and learning resources designed for children.",domain:"pinpointjournal.com",url:"https://pinpointjournal.com/",image:"assets/storefronts/pinpoint-journal-full.jpg"},
   {name:"Vowelya",category:"07 / ONLINE STOREFRONT",description:"Explore the Vowelya online storefront and its product discovery and shopping experience.",domain:"vowelya.com",url:"https://vowelya.com/",image:"assets/storefronts/vowelya-full.jpg"}
  ];
- const root=document.getElementById('live-work');
- if(!root)return;
+ const root=document.getElementById('live-work');if(!root)return;
+ const $=id=>document.getElementById(id);
  const buttons=[...root.querySelectorAll('[data-showroom-index]')];
- const category=document.getElementById('showroomCategory'),title=document.getElementById('showroomTitle'),description=document.getElementById('showroomDescription'),visit=document.getElementById('showroomVisit'),domain=document.getElementById('showroomDomain'),screen=document.getElementById('showroomScreen'),capture=document.getElementById('showroomCapture'),error=document.getElementById('showroomImageError'),play=document.getElementById('showroomPlay'),pause=document.getElementById('showroomPause'),replay=document.getElementById('showroomReplay'),status=document.getElementById('showroomStatus'),progress=document.getElementById('showroomProgress');
- if(!screen||!capture)return;
- let current=0,raf=0,last=0,elapsed=0,duration=24000,playing=false,programmaticScroll=false;
+ const modeButtons=[...root.querySelectorAll('[data-preview-mode]')];
+ const deviceButtons=[...root.querySelectorAll('[data-preview-device]')];
+ const category=$('showroomCategory'),title=$('showroomTitle'),description=$('showroomDescription'),visit=$('showroomVisit'),domain=$('showroomDomain'),screen=$('showroomScreen'),capture=$('showroomCapture'),error=$('showroomImageError'),frame=$('showroomLiveFrame'),scaler=$('showroomLiveScaler'),stage=$('showroomLiveStage'),play=$('showroomPlay'),pause=$('showroomPause'),replay=$('showroomReplay'),status=$('showroomStatus'),progress=$('showroomProgress');
+ if(!screen||!capture||!frame||!stage)return;
+ let current=0,raf=0,last=0,elapsed=0,duration=24000,playing=false,mode='live',device='desktop',frameReady=false,resizeObserver=null;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
- function setProgress(){const max=screen.scrollHeight-screen.clientHeight,p=max>0?screen.scrollTop/max*100:100;progress.style.width=Math.max(0,Math.min(100,p))+'%'}
- function setPlaying(value){playing=value;play.disabled=value;pause.disabled=!value;play.textContent=value?'▶ WALKTHROUGH RUNNING':'▶ START WALKTHROUGH';status.textContent=value?'AUTOMATIC WALKTHROUGH':'SCROLL TO EXPLORE';if(value){last=0;raf=requestAnimationFrame(tick)}else stop()}
- function tick(now){if(!playing)return;if(!last)last=now;const delta=now-last;last=now;elapsed=Math.min(duration,elapsed+delta);const max=Math.max(0,screen.scrollHeight-screen.clientHeight);const p=elapsed/duration;programmaticScroll=true;screen.scrollTop=max*p;programmaticScroll=false;setProgress();if(p>=1){setPlaying(false);status.textContent='WALKTHROUGH COMPLETE';return}raf=requestAnimationFrame(tick)}
- function select(index){current=Math.max(0,Math.min(records.length-1,index));const item=records[current];setPlaying(false);elapsed=0;screen.scrollTop=0;buttons.forEach((b,i)=>{const active=i===current;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});category.textContent=item.category;title.textContent=item.name;description.textContent=item.description;domain.textContent=item.domain;visit.href=item.url;visit.setAttribute('aria-label','Visit '+item.name+' live website');capture.alt='Full-page storefront capture of '+item.name;if(item.unavailable){capture.removeAttribute('src');capture.style.display='none';error.hidden=false;error.querySelector('span').textContent='PREVIEW NOT AVAILABLE';error.querySelector('strong').textContent='The storefront capture is unavailable.';error.querySelector('p').textContent='The website previously returned an access/payment response during capture. Open the live store to explore it.';status.textContent='LIVE STORE LINK AVAILABLE';progress.style.width='0%';return;}error.querySelector('span').textContent='CAPTURE UNAVAILABLE';error.querySelector('strong').textContent='This storefront preview could not be loaded.';error.querySelector('p').textContent='Try opening the live store using the link above.';error.hidden=true;capture.style.display='block';capture.src=item.image;status.textContent='LOADING STOREFRONT CAPTURE';progress.style.width='0%';}
+ function setProgress(){const max=screen.scrollHeight-screen.clientHeight,p=max>0?screen.scrollTop/max*100:0;progress.style.width=Math.max(0,Math.min(100,p))+'%'}
+ function setPlaying(value){playing=value;play.disabled=value||mode!=='capture';pause.disabled=!value;play.textContent=value?'▶ WALKTHROUGH RUNNING':'▶ START WALKTHROUGH';if(value){status.textContent='AUTOMATIC WALKTHROUGH';last=0;raf=requestAnimationFrame(tick)}else stop()}
+ function tick(now){if(!playing)return;if(!last)last=now;elapsed=Math.min(duration,elapsed+now-last);last=now;const max=Math.max(0,screen.scrollHeight-screen.clientHeight);const p=elapsed/duration;screen.scrollTop=max*p;setProgress();if(p>=1){setPlaying(false);status.textContent='WALKTHROUGH COMPLETE';return}raf=requestAnimationFrame(tick)}
+ function resizeFrame(){
+  const target=device==='mobile'?390:1440;
+  const naturalHeight=device==='mobile'?844:1050;
+  const available=Math.max(1,stage.clientWidth-24);
+  const scale=Math.min(1,available/target);
+  scaler.style.width=(target*scale)+'px';scaler.style.height=(naturalHeight*scale)+'px';
+  frame.style.width=target+'px';frame.style.height=naturalHeight+'px';
+  frame.style.transform='scale('+scale+')';
+  frame.style.transformOrigin='top left';
+  scaler.style.margin=device==='mobile'?'18px auto':'0 auto';
+ }
+ function setMode(next){
+  mode=next;setPlaying(false);
+  modeButtons.forEach(b=>{const active=b.dataset.previewMode===mode;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
+  screen.classList.toggle('showroom-live-mode',mode==='live');
+  screen.classList.toggle('showroom-capture-mode',mode==='capture');
+  play.disabled=mode!=='capture'||!capture.naturalWidth;
+  if(mode==='live'){
+   status.textContent='LIVE WEBSITE · IF BLANK, OPEN LIVE STORE';
+   if(!frame.src||frame.dataset.url!==records[current].url){frameReady=false;frame.dataset.url=records[current].url;frame.src=records[current].url}
+   resizeFrame();
+  }else{
+   frame.removeAttribute('src');frame.dataset.url='';status.textContent=capture.naturalWidth?'SCROLL TO EXPLORE':'CAPTURE UNAVAILABLE';
+   screen.scrollTop=0;setProgress();
+  }
+ }
+ function select(index){
+  current=Math.max(0,Math.min(records.length-1,index));const item=records[current];setPlaying(false);elapsed=0;screen.scrollTop=0;
+  buttons.forEach((b,i)=>{const active=i===current;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});
+  category.textContent=item.category;title.textContent=item.name;description.textContent=item.description;domain.textContent=item.domain;visit.href=item.url;visit.setAttribute('aria-label','Visit '+item.name+' live website');capture.alt='Full-page storefront capture of '+item.name;
+  error.hidden=true;capture.style.display='block';capture.removeAttribute('src');capture.dataset.loaded='no';play.disabled=true;progress.style.width='0%';
+  if(item.image){capture.src=item.image}else{capture.style.display='none';error.hidden=false;error.querySelector('span').textContent='CAPTURE NOT PROVIDED';error.querySelector('strong').textContent='No saved visual capture is available.';error.querySelector('p').textContent='Use the live website preview or open the store directly.'}
+  frame.removeAttribute('src');frame.dataset.url='';frameReady=false;
+  if(mode==='live'){status.textContent='OPENING LIVE WEBSITE PREVIEW';frame.dataset.url=item.url;frame.src=item.url;resizeFrame()}else status.textContent='LOADING STOREFRONT CAPTURE';
+ }
  buttons.forEach(button=>button.addEventListener('click',()=>select(Number(button.dataset.showroomIndex))));
- capture.addEventListener('load',()=>{error.hidden=true;capture.style.display='block';status.textContent='SCROLL TO EXPLORE';setProgress()});
- capture.addEventListener('error',()=>{setPlaying(false);capture.style.display='none';error.hidden=false;status.textContent='CAPTURE UNAVAILABLE';progress.style.width='0%'});
- screen.addEventListener('scroll',()=>{setProgress();if(playing&&!programmaticScroll){setPlaying(false);status.textContent='MANUAL EXPLORATION'}} ,{passive:true});
- play.addEventListener('click',()=>{if(reduced.matches){status.textContent='USE MANUAL SCROLL';return}if(screen.scrollTop>=screen.scrollHeight-screen.clientHeight-2)screen.scrollTop=0;elapsed=(screen.scrollTop/Math.max(1,screen.scrollHeight-screen.clientHeight))*duration;setPlaying(true)});
+ modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.previewMode)));
+ deviceButtons.forEach(button=>button.addEventListener('click',()=>{device=button.dataset.previewDevice;deviceButtons.forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});resizeFrame()}));
+ capture.addEventListener('load',()=>{if(mode==='capture'){error.hidden=true;capture.style.display='block';status.textContent='SCROLL TO EXPLORE';play.disabled=false;setProgress()}});
+ capture.addEventListener('error',()=>{if(mode!=='capture')return;setPlaying(false);capture.style.display='none';error.hidden=false;status.textContent='CAPTURE UNAVAILABLE';play.disabled=true;progress.style.width='0%'});
+ frame.addEventListener('load',()=>{frameReady=true;if(mode==='live')status.textContent='LIVE PREVIEW REQUESTED · OPEN STORE IF BLANK'});
+ play.addEventListener('click',()=>{if(mode!=='capture'||reduced.matches){status.textContent='USE MANUAL SCROLL';return}if(screen.scrollTop>=screen.scrollHeight-screen.clientHeight-2)screen.scrollTop=0;elapsed=(screen.scrollTop/Math.max(1,screen.scrollHeight-screen.clientHeight))*duration;setPlaying(true)});
  pause.addEventListener('click',()=>{setPlaying(false);status.textContent='WALKTHROUGH PAUSED'});
- replay.addEventListener('click',()=>{setPlaying(false);elapsed=0;screen.scrollTop=0;setProgress();status.textContent='WALKTHROUGH RESET'});
+ replay.addEventListener('click',()=>{setPlaying(false);elapsed=0;screen.scrollTop=0;setProgress();status.textContent=mode==='live'?'LIVE WEBSITE · SCROLL INSIDE':'WALKTHROUGH RESET'});
+ screen.addEventListener('scroll',()=>{setProgress();if(playing){setPlaying(false);status.textContent='MANUAL EXPLORATION'}},{passive:true});
  screen.addEventListener('keydown',e=>{if(e.key==='Home'){screen.scrollTop=0;e.preventDefault()}if(e.key==='End'){screen.scrollTop=screen.scrollHeight;e.preventDefault()}});
- window.addEventListener('resize',()=>{if(playing){setPlaying(false);status.textContent='WALKTHROUGH PAUSED — RESIZE'}setProgress()});
- select(0);
+ if('ResizeObserver' in window){resizeObserver=new ResizeObserver(resizeFrame);resizeObserver.observe(stage)}else window.addEventListener('resize',resizeFrame);
+ setMode('live');select(0);
 })();
 // Keep the showreel running independently of navigation, scrolling and other page interactions.
 const showreel=document.getElementById('agencyShowreel');
