@@ -1948,6 +1948,51 @@ header #navigation .nav-more-panel a:last-child{border-bottom:0}
  header #navigation{gap:17px}
 }
 </style>
+<style id="split-header-navigation-v2">
+/* Desktop: navigation is split around the centered brand mark. */
+@media(min-width:761px){
+ header{height:88px!important}
+ header>.container.nav{height:88px;position:relative;display:flex;align-items:center;justify-content:center!important;padding:0}
+ header .brand-lockup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5}
+ header .nav-theme-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:6}
+ header .menu{display:none!important}
+ header #navigation{position:absolute;inset:0;height:88px;display:flex!important;align-items:center;justify-content:flex-start;gap:clamp(13px,1.7vw,25px);padding:0 175px 0 0;margin:0;background:transparent;border:0;box-shadow:none;overflow:visible;white-space:nowrap;font-size:11px}
+ header #navigation>a:nth-of-type(1){order:1}
+ header #navigation>a:nth-of-type(2){order:2}
+ header #navigation>a:nth-of-type(3){order:3}
+ header #navigation>a:nth-of-type(4){order:4;margin-left:auto}
+ header #navigation>a:nth-of-type(5){order:5}
+ header #navigation>.nav-more{order:6}
+ header #navigation>a.nav-cta{order:7}
+ header #navigation>a{padding:9px 0;border:0}
+ header #navigation>a.nav-cta{padding:9px 12px;border:1px solid #806b48}
+ header #navigation .nav-more{position:relative;padding:0;border:0}
+ header #navigation .nav-more>summary{padding:9px 0;font:inherit;color:#c5c5c4;cursor:pointer}
+ header #navigation .nav-more>summary:after{content:"⌄";margin-left:6px;color:var(--gold)}
+ header #navigation .nav-more-panel{position:absolute;top:100%;right:0;z-index:30;min-width:220px;display:none;flex-direction:column;gap:0;padding:9px 15px;border:1px solid #4a4030;background:#101216;box-shadow:0 18px 45px #0009}
+ header #navigation .nav-more[open] .nav-more-panel{display:flex}
+ header #navigation .nav-more-panel a{padding:10px 2px;border-bottom:1px solid #ffffff12}
+ header #navigation .nav-more-panel a:last-child{border-bottom:0}
+}
+@media(max-width:760px){
+ header{height:116px!important}
+ header>.container.nav{width:calc(100% - 28px);height:100%;position:relative;display:block;padding:0}
+ header .brand-lockup{position:absolute;left:50%;top:9px;transform:translateX(-50%);z-index:5;gap:6px;font-size:14px}
+ header .brand-lockup img{width:34px;height:30px}
+ header .brand-lockup>span{gap:3px}
+ header .nav-theme-toggle{position:absolute;right:0;top:8px;transform:none;z-index:6;min-width:38px}
+ header .nav-theme-toggle .theme-toggle-label{display:none}
+ header .menu{display:none!important}
+ header #navigation{position:absolute;left:-14px;right:-14px;bottom:0;height:48px;display:flex!important;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:22px;padding:0 15px;margin:0;overflow-x:auto;overflow-y:visible;scrollbar-width:none;white-space:nowrap;background:transparent;border-top:1px solid #ffffff0d;box-shadow:none}
+ header #navigation::-webkit-scrollbar{display:none}
+ header #navigation>a,header #navigation .nav-more{display:block;flex:0 0 auto;padding:0;border:0}
+ header #navigation>a{font-size:11px;padding:12px 0}
+ header #navigation .nav-more>summary{padding:12px 0}
+ header #navigation .nav-more-panel{position:fixed;top:116px;right:14px;max-height:calc(100dvh - 132px);overflow:auto;z-index:40}
+ header #navigation .nav-cta{padding:9px 11px;border:1px solid #806b48}
+}
+@media(max-width:390px){header .brand-lockup{font-size:12px;gap:4px}header .brand-lockup img{width:29px;height:27px}header #navigation{gap:17px}}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="growth-lab.html">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
@@ -2163,42 +2208,7 @@ document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
  if('ResizeObserver' in window){resizeObserver=new ResizeObserver(resizeFrame);resizeObserver.observe(stage)}else window.addEventListener('resize',resizeFrame);
  setMode('live');select(0);
 })();
-// Independent showreel controller: both visible audio controls stay synchronized.
-(function(){
- const video=document.getElementById('agencyShowreel');
- const controls=[document.getElementById('videoAudioToggle'),document.getElementById('soundToggle')].filter(Boolean);
- const back=document.getElementById('videoBack'),forward=document.getElementById('videoForward');
- if(!video||!controls.length)return;
- video.volume=1;video.loop=true;video.playsInline=true;
- const sync=()=>{
-  const muted=video.muted;
-  controls.forEach(button=>{
-   button.setAttribute('aria-pressed',String(!muted));
-   button.setAttribute('aria-label',muted?'Turn video sound on':'Mute video');
-   if(button.id==='soundToggle')button.textContent=muted?'SOUND: OFF':'SOUND: ON';
-   else button.innerHTML=muted?'<span aria-hidden="true">🔇</span>':'<span aria-hidden="true">🔊</span>';
-  });
- };
- const playFromGesture=()=>{
-  const promise=video.play();
-  if(promise&&typeof promise.catch==='function')promise.catch(()=>{});
- };
- controls.forEach(button=>button.addEventListener('click',()=>{
-  video.muted=!video.muted;
-  video.defaultMuted=video.muted;
-  sync();
-  playFromGesture();
- }));
- const seek=delta=>{
-  if(Number.isFinite(video.duration))video.currentTime=Math.max(0,Math.min(video.duration,(video.currentTime||0)+delta));
-  playFromGesture();
- };
- if(back)back.addEventListener('click',()=>seek(-10));
- if(forward)forward.addEventListener('click',()=>seek(10));
- video.addEventListener('volumechange',sync);
- sync();
- const initial=video.play();if(initial&&typeof initial.catch==='function')initial.catch(()=>{});
-})();
+// Showreel audio is controlled by the delegated controller installed at the end of the document.
 function setupCarousel(shell,key){const viewport=shell.querySelector('.carousel-viewport'),track=shell.querySelector('.carousel-track'),slides=[...track.querySelectorAll(':scope > article')],dots=shell.querySelector('[data-dots]'),prev=shell.querySelector('[data-prev]'),next=shell.querySelector('[data-next]'),count=shell.querySelector('[data-count]');if(!slides.length)return;let i=0;const visible=()=>key==='live'?1:matchMedia('(max-width:620px)').matches?1:matchMedia('(max-width:900px)').matches?2:3;const max=()=>Math.max(0,slides.length-visible());slides.forEach((_,n)=>{const b=document.createElement('button');b.className='carousel-dot';b.type='button';b.setAttribute('aria-label','Go to slide '+(n+1));b.addEventListener('click',()=>{i=Math.min(n,max());draw()});dots.append(b)});function draw(){i=Math.min(i,max());const gap=parseFloat(getComputedStyle(track).gap)||0,w=slides[0].getBoundingClientRect().width;track.style.transform='translateX(-'+i*(w+gap)+'px)';[...dots.children].forEach((d,n)=>d.setAttribute('aria-current',String(n===i)));prev.disabled=i===0;next.disabled=i===max();count.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}prev.addEventListener('click',()=>{i=Math.max(0,i-1);draw()});next.addEventListener('click',()=>{i=Math.min(max(),i+1);draw()});let x=0;viewport.addEventListener('touchstart',e=>{x=e.touches[0].clientX;pauseAuto()},{passive:true});viewport.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45){i=Math.max(0,Math.min(max(),i+(dx<0?1:-1)));draw()}resumeAuto()},{passive:true});let dragStart=0,dragOffset=0,dragging=false,dragPointer=null;viewport.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('iframe,button,a,input,textarea,select'))return;dragging=true;dragPointer=e.pointerId;dragStart=e.clientX;dragOffset=0;viewport.classList.add('is-dragging');pauseAuto();viewport.setPointerCapture(e.pointerId) });viewport.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==dragPointer)return;dragOffset=e.clientX-dragStart;if(Math.abs(dragOffset)>4){const gap=parseFloat(getComputedStyle(track).gap)||0,w=slides[0].getBoundingClientRect().width;track.style.transform='translateX('+(-i*(w+gap)+dragOffset)+'px)'} });function finishDrag(e){if(!dragging||e.pointerId!==dragPointer)return;dragging=false;viewport.classList.remove('is-dragging');if(Math.abs(dragOffset)>45){i=Math.max(0,Math.min(max(),i+(dragOffset<0?1:-1)))}draw();dragPointer=null;resumeAuto()}viewport.addEventListener('pointerup',finishDrag);viewport.addEventListener('pointercancel',finishDrag);window.addEventListener('resize',draw);let autoTimer=null;const autoStep=()=>{if(max()<1)return;i=(key==='clients')?(i<=0?max():i-1):(i>=max()?0:i+1);draw()};const pauseAuto=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null}};const resumeAuto=()=>{if(key==='live'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;pauseAuto();autoTimer=setInterval(autoStep,key==='clients'?5200:5600)};shell.addEventListener('mouseenter',pauseAuto);shell.addEventListener('mouseleave',resumeAuto);shell.addEventListener('focusin',pauseAuto);shell.addEventListener('focusout',resumeAuto);draw();resumeAuto()}document.querySelectorAll('.live-carousel').forEach(s=>setupCarousel(s,'live'));document.querySelectorAll('.proof-category .carousel-shell').forEach((s,i)=>setupCarousel(s,i===0?'clients':'sales'));
 // Team profiles: one expanded panel at a time; keyboard and touch accessible.
 document.querySelectorAll('.team-showcase').forEach(showcase=>{const members=[...showcase.querySelectorAll('.team-member')];members.forEach(member=>member.addEventListener('click',()=>{members.forEach(item=>{const active=item===member;item.classList.toggle('is-active',active);item.setAttribute('aria-expanded',String(active))});if(window.matchMedia('(max-width:620px)').matches)member.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})}))});
@@ -2562,6 +2572,45 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
  modal.addEventListener('click',e=>{if(e.target===modal)dismiss()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))dismiss()});
  form.addEventListener('submit',e=>{e.preventDefault();let url;try{url=new URL(input.value.trim());if(!['http:','https:'].includes(url.protocol))throw new Error()}catch{input.setCustomValidity('Enter a valid http or https store URL.');input.reportValidity();return}input.setCustomValidity('');window.location.href='growth-lab.html?store='+encodeURIComponent(url.href)});
+})();
+</script>
+<script id="reliable-showreel-audio-v2">
+(function(){
+ const video=document.getElementById('agencyShowreel');
+ if(!video||video.dataset.audioController==='v2')return;
+ video.dataset.audioController='v2';
+ const buttons=[document.getElementById('videoAudioToggle'),document.getElementById('soundToggle')].filter(Boolean);
+ function render(){
+  const muted=video.muted;
+  buttons.forEach(button=>{
+   button.setAttribute('aria-pressed',String(!muted));
+   button.setAttribute('aria-label',muted?'Unmute showreel':'Mute showreel');
+   if(button.id==='soundToggle')button.textContent=muted?'SOUND: OFF':'SOUND: ON';
+   else button.innerHTML=muted?'<span aria-hidden="true">🔇</span>':'<span aria-hidden="true">🔊</span>';
+  });
+ }
+ function toggleAudio(event){
+  const button=event.target.closest('#videoAudioToggle,#soundToggle');
+  if(!button)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const enable=video.muted||video.volume===0;
+  if(enable){
+   video.removeAttribute('muted');
+   video.defaultMuted=false;
+   video.volume=1;
+   video.muted=false;
+   const p=video.play();
+   if(p&&p.catch)p.catch(()=>{});
+  }else{
+   video.muted=true;
+  }
+  render();
+ }
+ document.addEventListener('click',toggleAudio,true);
+ video.addEventListener('volumechange',render);
+ video.addEventListener('loadedmetadata',render);
+ render();
 })();
 </script>
 </body></html>
