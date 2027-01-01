@@ -1341,6 +1341,90 @@ button,a{touch-action:manipulation}
 #compareDemo .compare-range{height:24px;padding:10px 0;box-sizing:content-box;touch-action:none;cursor:ew-resize}
 </style>
 
+
+<style id="partnership-premium-v1">
+/* Partnership model — premium visual treatment; content and calculator remain unchanged. */
+#partnership{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 8% 48%,rgba(201,169,110,.085),transparent 38%),linear-gradient(118deg,#0b0c0e 0%,#101114 52%,#0a0b0d 100%);
+}
+#partnership:before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.2;
+ background:linear-gradient(90deg,transparent 49.9%,#c9a96e12 50%,transparent 50.1%),linear-gradient(#fff 1px,transparent 1px);
+ background-size:100% 100%,100% 110px;
+ mask-image:linear-gradient(90deg,black,transparent 75%);
+}
+#partnership .section-head{align-items:end;margin-bottom:42px}
+#partnership .section-title{max-width:620px}
+#partnership .section-intro{max-width:430px;line-height:1.85}
+#partnership .lab-grid{grid-template-columns:1.04fr .96fr;gap:16px;align-items:stretch}
+#partnership .lab-panel{
+ position:relative;isolation:isolate;overflow:hidden;min-height:390px;
+ padding:clamp(25px,3vw,38px);border:1px solid #c9a96e36;
+ background:linear-gradient(145deg,rgba(30,27,21,.96),rgba(13,15,18,.98) 66%);
+ box-shadow:0 24px 70px rgba(0,0,0,.24);
+ transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+#partnership .lab-panel:first-child{
+ background:radial-gradient(ellipse at 92% 8%,rgba(201,169,110,.17),transparent 38%),linear-gradient(145deg,#211c13,#101216 72%);
+}
+#partnership .lab-panel:hover{transform:translateY(-4px);border-color:#c9a96e80;box-shadow:0 30px 85px rgba(0,0,0,.38)}
+#partnership .lab-panel:after{
+ content:"";position:absolute;z-index:-1;right:-52px;bottom:-92px;width:245px;height:245px;border:1px solid #c9a96e22;border-radius:50%;
+ box-shadow:0 0 0 28px #c9a96e08,0 0 0 58px #c9a96e05;pointer-events:none;
+}
+#partnership .lab-panel:first-child:before{
+ content:"03%";position:absolute;z-index:-1;right:18px;top:62px;
+ color:rgba(228,208,165,.055);font:800 clamp(78px,11vw,142px)/1 var(--display);letter-spacing:-.11em;pointer-events:none;
+}
+#partnership .demo-label{border-color:#9e8352;background:#c9a96e0d;color:#e8d4aa;padding:8px 11px}
+#partnership .lab-panel h3{font-size:clamp(24px,2.5vw,32px);line-height:1.12;margin:24px 0 13px;max-width:390px}
+#partnership .lab-panel:first-child h3{font-size:clamp(32px,3.6vw,46px);letter-spacing:-.065em;color:#f2e6ce}
+#partnership .lab-panel p{max-width:500px;line-height:1.8}
+#partnership .partner-calc{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;
+ border-top:1px solid #ffffff18;margin-top:28px;padding-top:20px;
+}
+#partnership .partner-calc label{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c9b991}
+#partnership .partner-calc input{
+ width:156px;min-width:0;border:1px solid #8f7953;background:#090b0d;color:#f4f1e9;
+ padding:13px 14px;font:600 15px var(--display);outline:none;transition:border-color .2s,box-shadow .2s;
+}
+#partnership .partner-calc input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #c9a96e20}
+#partnership .partner-result{
+ display:flex;align-items:baseline;gap:10px;margin-top:16px;
+ font:700 clamp(39px,5vw,54px)/1 var(--display);letter-spacing:-.065em;color:var(--gold2);
+ font-variant-numeric:tabular-nums;
+}
+#partnership .partner-result:before{content:"ESTIMATED COMMISSION";font:9px var(--mono);letter-spacing:.12em;color:#85827a;order:2}
+#partnership .compare-note{margin-top:13px;font-size:10px!important}
+#partnership .audit-findings{gap:0;margin-top:22px;border-top:1px solid #ffffff1b}
+#partnership .audit-finding{
+ position:relative;padding:15px 12px 15px 38px;background:transparent;
+ border:0;border-bottom:1px solid #ffffff16;color:#d7d2c7;font-size:12px;line-height:1.55;
+ transition:background .25s,color .25s,padding .25s;
+}
+#partnership .audit-finding:before{
+ content:"";position:absolute;left:13px;top:50%;width:7px;height:7px;
+ border:1px solid var(--gold);transform:translateY(-50%) rotate(45deg);
+}
+#partnership .audit-finding:hover{padding-left:43px;background:#c9a96e0a;color:#f1e6d2}
+#partnership .work-link{
+ display:inline-flex;margin-top:24px;padding-bottom:7px;border-bottom:1px solid #c9a96e70;
+ transition:gap .25s,color .25s;
+}
+#partnership .work-link:hover{gap:18px;color:#fff}
+@media(max-width:760px){
+ #partnership .lab-grid{grid-template-columns:1fr}
+ #partnership .lab-panel{min-height:0;padding:25px}
+ #partnership .lab-panel:first-child h3{font-size:36px}
+ #partnership .partner-calc{grid-template-columns:1fr}
+ #partnership .partner-calc input{width:100%}
+ #partnership .partner-result{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){#partnership .lab-panel,#partnership .audit-finding,#partnership .work-link{transition:none}}
+</style>
+
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
