@@ -1718,6 +1718,107 @@ button,a{touch-action:manipulation}
  #live-work .showroom-project,#live-work .showroom-view-button,#live-work .showroom-device-button,#live-work .showroom-visit{transition:none!important}
 }
 </style>
+
+<style id="live-storefront-showroom-premium-v3">
+/* Editorial showroom redesign — scoped to Live Storefront Experiences only. */
+#live-work{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(80px,10vw,142px);padding-bottom:clamp(82px,10vw,140px)}
+#live-work:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 24%,rgba(177,139,76,.105),transparent 35%),radial-gradient(ellipse at 4% 70%,rgba(177,139,76,.055),transparent 32%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 26%,rgba(255,255,255,.012))}
+#live-work:after{content:"";position:absolute;z-index:-1;top:0;left:50%;width:min(1240px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#c5a36a88,transparent)}
+#live-work .container{max-width:1440px}
+#live-work .showroom-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.65fr);align-items:end;gap:clamp(28px,6vw,90px);margin-bottom:clamp(36px,5vw,66px)}
+#live-work .showroom-intro>div{position:relative}
+#live-work .showroom-intro .eyebrow{display:flex;align-items:center;gap:12px;color:#c8a66b;letter-spacing:.2em}
+#live-work .showroom-intro .eyebrow:before{content:"";display:block;width:32px;height:1px;background:#c8a66b}
+#live-work .showroom-intro .section-title{max-width:760px;font-size:clamp(43px,6.5vw,88px);line-height:.96;letter-spacing:-.075em;margin-top:22px}
+#live-work .showroom-intro .section-title em{display:block;color:#c6a36a;font-style:normal}
+#live-work .showroom-intro p{max-width:390px;margin:0 0 5px;color:#a6a6a2;font-size:13px;line-height:1.95}
+#live-work .showroom-layout{display:flex;flex-direction:column;gap:26px}
+#live-work .showroom-main{order:1;width:100%;min-width:0}
+#live-work .showroom-sidebar{order:2;width:100%;padding:20px 0 0;border:0;border-top:1px solid #c7a46a38;background:transparent}
+#live-work .showroom-sidebar-top{border:0;padding:0 0 13px}
+#live-work .showroom-sidebar .demo-label{padding:0;background:transparent;color:#d4b477;font:9px var(--mono);letter-spacing:.18em}
+#live-work .showroom-total{color:#777b80;letter-spacing:.16em}
+#live-work .showroom-project-list{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8b7049 #171819}
+#live-work .showroom-project{flex:0 0 clamp(170px,18.5%,232px);min-width:0;min-height:91px;grid-template-columns:29px minmax(0,1fr) 16px;grid-template-rows:auto auto;align-content:center;gap:7px 10px;padding:15px 13px;border:1px solid #ffffff19;background:linear-gradient(145deg,#17191c,#101215);scroll-snap-align:start;transition:background .35s,border-color .35s,transform .35s,box-shadow .35s}
+#live-work .showroom-project:hover{padding:15px 13px;transform:translateY(-3px);border-color:#a98a55;background:linear-gradient(145deg,#211d16,#111316)}
+#live-work .showroom-project.is-active{padding:15px 13px;border-color:#b8975e;background:linear-gradient(145deg,#282116,#151513);box-shadow:inset 0 0 0 1px #c6a36a20,0 12px 35px #0004}
+#live-work .showroom-project-no{grid-row:1/3;align-self:center;color:#c4a16a;font-size:10px}
+#live-work .showroom-project-name{font-size:13px;line-height:1.25;color:#eee9df}
+#live-work .showroom-project-category{font-size:7px;line-height:1.4;letter-spacing:.1em;color:#888a8d}
+#live-work .showroom-project-arrow{opacity:.5;transform:none;font-size:14px}
+#live-work .showroom-project.is-active .showroom-project-arrow{opacity:1}
+#live-work .showroom-disclaimer{max-width:760px;margin:7px 0 0;color:#6f7276;font-size:9px;letter-spacing:.025em}
+#live-work .showroom-project-heading{position:relative;display:flex;align-items:end;justify-content:space-between;gap:30px;margin:0 0 23px;padding:0 0 20px;border-bottom:1px solid #ffffff1b}
+#live-work .showroom-active-category{display:flex;align-items:center;gap:10px;color:#c6a36a;font-size:9px;letter-spacing:.2em}
+#live-work .showroom-active-category:before{content:"";width:20px;height:1px;background:#c6a36a}
+#live-work .showroom-project-heading h3{font-size:clamp(34px,4.2vw,57px);line-height:.98;letter-spacing:-.065em;margin:13px 0 9px;color:#f1eee8}
+#live-work .showroom-project-heading p{max-width:520px;color:#929397;font-size:12px;line-height:1.75}
+#live-work .showroom-visit{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 19px;border:1px solid #c5a36a;background:linear-gradient(135deg,#d0b078,#a7834d);color:#15120d;font-size:9px;font-weight:700;letter-spacing:.13em;box-shadow:0 9px 28px #0003;transition:transform .3s,box-shadow .3s,filter .3s}
+#live-work .showroom-visit:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 15px 34px #c6a36a2a}
+#live-work .showroom-visit span{font-size:17px}
+#live-work .showroom-browser{position:relative;padding:0;border:1px solid #514735;background:#101113;box-shadow:0 35px 100px #0009,0 0 0 7px #ffffff04;overflow:hidden}
+#live-work .showroom-browser:before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c7a36a 25%,#e3c58b 50%,#c7a36a 75%,transparent);pointer-events:none}
+#live-work .showroom-browser-bar{height:51px;padding:0 19px;gap:16px;border-bottom:1px solid #ffffff12;background:linear-gradient(180deg,#1a1c1f,#131518)}
+#live-work .showroom-browser-dots{gap:7px}
+#live-work .showroom-browser-dots i{width:8px;height:8px;background:#62646a}
+#live-work .showroom-browser-dots i:first-child{background:#a06d5c}
+#live-work .showroom-browser-dots i:nth-child(2){background:#a58c5d}
+#live-work .showroom-browser-dots i:nth-child(3){background:#66816b}
+#live-work .showroom-address{max-width:560px;min-height:29px;padding:7px 13px;border-color:#ffffff12;border-radius:3px;background:#0d0f11;color:#b4b3ae;font-size:9px}
+#live-work .showroom-lock{color:#c7a36a}
+#live-work .showroom-browser-tag{color:#b29a70;font-size:8px;letter-spacing:.16em}
+#live-work .showroom-viewbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 19px;background:#111315;border-bottom:1px solid #ffffff12}
+#live-work .showroom-view-modes,#live-work .showroom-device-modes{gap:5px}
+#live-work .showroom-view-button,#live-work .showroom-device-button{position:relative;padding:9px 13px;border:1px solid transparent;background:transparent;color:#777b80;font-size:8px;letter-spacing:.12em;transition:color .25s,background .25s,border-color .25s}
+#live-work .showroom-view-button:hover,#live-work .showroom-device-button:hover{color:#eee7d9}
+#live-work .showroom-view-button.is-active{border-color:#8e754d;background:#211c13;color:#d8bb83}
+#live-work .showroom-device-button.is-active{border-color:#ffffff22;background:#242629;color:#f1eee8}
+#live-work .showroom-screen{height:clamp(500px,58vw,760px);background:#e9e7e2;border:0;scrollbar-color:#a88a56 #dedbd4}
+#live-work .showroom-live-stage{min-height:100%;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#e9e7e2 72%)}
+#live-work .showroom-live-scaler{box-shadow:0 18px 55px #0002}
+#live-work .showroom-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 19px;background:#111315;border-top:1px solid #ffffff12}
+#live-work .showroom-tour-controls{gap:7px}
+#live-work .showroom-control{padding:10px 13px;border-color:#ffffff20;background:#17191c;color:#a8a8a3;font-size:8px;letter-spacing:.12em;transition:all .25s}
+#live-work .showroom-control:hover:not(:disabled){border-color:#b8955d;color:#e0c38b;background:#211b12;transform:translateY(-1px)}
+#live-work .showroom-play{border-color:#a88a56;background:#c3a16a;color:#17130d;font-weight:700}
+#live-work .showroom-play:hover:not(:disabled){background:#e0c38b;color:#17130d}
+#live-work .showroom-progress-wrap{max-width:310px;gap:12px}
+#live-work .showroom-progress-wrap>span{font-size:8px;letter-spacing:.13em}
+#live-work .showroom-progress{height:3px;width:110px;background:#35373a}
+#live-work .showroom-progress i{background:linear-gradient(90deg,#987447,#e0c38b)}
+#live-work .showroom-foot{padding:13px 2px 0;color:#777b80;font-size:8px;letter-spacing:.15em}
+@media(max-width:900px){
+ #live-work .showroom-intro{grid-template-columns:1fr;gap:18px}
+ #live-work .showroom-intro .section-title{max-width:760px}
+ #live-work .showroom-intro p{max-width:560px}
+ #live-work .showroom-screen{height:590px}
+ #live-work .showroom-project{flex-basis:205px}
+}
+@media(max-width:620px){
+ #live-work{padding-top:78px;padding-bottom:82px}
+ #live-work .showroom-intro{gap:16px;margin-bottom:34px}
+ #live-work .showroom-intro .section-title{font-size:clamp(39px,12vw,58px);line-height:.98;margin-top:18px}
+ #live-work .showroom-intro p{font-size:12px;line-height:1.8}
+ #live-work .showroom-sidebar{padding-top:16px}
+ #live-work .showroom-project{flex:0 0 190px;min-height:84px;padding:13px 11px}
+ #live-work .showroom-project:hover,#live-work .showroom-project.is-active{padding:13px 11px}
+ #live-work .showroom-project-heading{display:flex;align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:15px;padding-bottom:16px}
+ #live-work .showroom-project-heading h3{font-size:36px}
+ #live-work .showroom-visit{margin-top:0;padding:13px 16px}
+ #live-work .showroom-browser{box-shadow:0 20px 55px #0008,0 0 0 4px #ffffff04}
+ #live-work .showroom-browser-bar{height:43px;padding:0 11px;gap:9px}
+ #live-work .showroom-browser-tag{display:none}
+ #live-work .showroom-viewbar{padding:10px 11px;align-items:flex-start;flex-direction:column;gap:9px}
+ #live-work .showroom-screen{height:470px}
+ #live-work .showroom-toolbar{align-items:flex-start;flex-direction:column;padding:12px}
+ #live-work .showroom-progress-wrap{width:100%;max-width:none;justify-content:space-between}
+ #live-work .showroom-progress{flex:1}
+ #live-work .showroom-foot{font-size:7px;line-height:1.6;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ #live-work .showroom-project,#live-work .showroom-visit,#live-work .showroom-control{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
@@ -1731,8 +1832,8 @@ button,a{touch-action:manipulation}
 <section class="section live-showroom" id="live-work">
 <div class="container">
  <div class="live-intro showroom-intro">
-  <div><div class="eyebrow">01 / Live storefront experiences</div><h2 class="section-title">Explore the work. <em>Inside the store.</em></h2></div>
-  <p>Step inside selected ecommerce experiences through detailed storefront captures. Browse each project, explore the full page and open the live website whenever you want a closer look.</p>
+  <div><div class="eyebrow">01 / Live storefront experiences</div><h2 class="section-title">A closer look at <em>commerce in motion.</em></h2></div>
+  <p>Not just a portfolio grid. Explore real storefront destinations in an immersive viewing space, switch between projects and experience the details behind each shopping journey.</p>
  </div>
  <div class="showroom-layout">
   <aside class="showroom-sidebar">
