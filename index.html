@@ -1866,6 +1866,31 @@ button,a{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){#growth-strategy .challenge-tab,#growth-strategy .challenge-tab:after,#growth-strategy .challenge-copy .work-link{transition:none!important}}
 </style>
+<style id="strategy-tabs-straight-v1">
+/* Keep the challenge choices in one clean vertical line, with consistent full-width rows. */
+#growth-strategy .challenge-tabs{
+ display:flex!important;
+ flex-direction:column!important;
+ flex-wrap:nowrap!important;
+ align-items:stretch!important;
+ gap:8px!important;
+}
+#growth-strategy .challenge-tab{
+ display:flex!important;
+ width:100%!important;
+ min-width:0!important;
+ flex:0 0 auto!important;
+ justify-content:space-between!important;
+ text-align:left!important;
+}
+@media(max-width:760px){
+ #growth-strategy .challenge-tabs{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+ }
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
