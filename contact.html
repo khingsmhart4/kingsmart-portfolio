@@ -1235,7 +1235,7 @@ button,a{touch-action:manipulation}
  }
  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
  const form=document.getElementById('contactForm');
- if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),subject=encodeURIComponent('Portfolio inquiry from '+d.get('name')),body=encodeURIComponent('Name: '+d.get('name')+'\\nEmail: '+d.get('email')+'\\nStore: '+(d.get('store')||'Not provided')+'\\nBusiness type: '+(d.get('businessType')||'Not provided')+'\\nMain challenge: '+(d.get('challenge')||'Not provided')+'\\nMonthly sales: '+(d.get('salesRange')||'Not provided')+'\\nPreferred channel: '+(d.get('channel')||'Email')+'\\n\\n'+d.get('message'));location.href='mailto:khingsmart45@gmail.com?subject='+subject+'&body='+body});
+ if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),subject=encodeURIComponent('Portfolio inquiry from '+d.get('name')),body=encodeURIComponent('Name: '+d.get('name')+'\\nEmail: '+d.get('email')+'\\nStore: '+(d.get('store')||'Not provided')+'\\nBusiness type: '+(d.get('businessType')||'Not provided')+'\\nMain challenge: '+(d.get('challenge')||'Not provided')+'\\nMonthly sales: '+(d.get('salesRange')||'Not provided')+'\\nPreferred channel: '+(d.get('channel')||'Email')+'\\n\\n'+d.get('message'));location.href='mailto:khingsmhart45@gmail.com?subject='+subject+'&body='+body});
 })();
 </script>
 </body></html>
