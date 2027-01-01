@@ -1837,6 +1837,35 @@ button,a{touch-action:manipulation}
 
 
 
+<style id="strategy-explorer-refinement-v2">
+/* Second Strategy Explorer design — preserve the original two-column composition. */
+#growth-strategy{position:relative}
+#growth-strategy .section-head{margin-bottom:26px}
+#growth-strategy .section-head .eyebrow{color:#c5a36a;letter-spacing:.15em}
+#growth-strategy .section-head .section-title{max-width:620px;line-height:1.04}
+#growth-strategy .challenge-wrap{grid-template-columns:minmax(220px,.72fr) minmax(0,1.55fr);gap:22px;align-items:stretch}
+#growth-strategy .challenge-tabs{gap:7px;padding:12px;border:1px solid #514939;border-radius:3px;background:linear-gradient(145deg,#191b1e,#111315);box-shadow:0 14px 34px #0002}
+#growth-strategy .challenge-tab{position:relative;min-height:50px;padding:13px 15px;border:1px solid #ffffff12;border-radius:2px;background:#ffffff03;color:#b5b2aa;font-size:10px;letter-spacing:.04em}
+#growth-strategy .challenge-tab:after{font-size:14px;transition:transform .2s,color .2s}
+#growth-strategy .challenge-tab:hover{transform:translateX(3px);border-color:#8b744d;background:#c5a36a0c;color:#f0ece4}
+#growth-strategy .challenge-tab:hover:after{transform:translate(2px,-2px);color:#d8bb83}
+#growth-strategy .challenge-tab[aria-pressed="true"]{border-color:#a58a5a;background:linear-gradient(100deg,#c5a36a20,#c5a36a08);color:#f0dfbd;box-shadow:inset 3px 0 #c5a36a}
+#growth-strategy .challenge-copy{min-height:300px;padding:clamp(25px,3.6vw,40px);border:1px solid #514939;border-radius:3px;background:radial-gradient(ellipse at 92% 4%,#c5a36a15,transparent 40%),linear-gradient(145deg,#1b1d20,#111315);box-shadow:0 14px 34px #0002}
+#growth-strategy .challenge-copy:before{left:25px;right:25px;background:linear-gradient(90deg,transparent,#c5a36a 24%,#c5a36a 76%,transparent)}
+#growth-strategy .challenge-copy .eyebrow{font-size:9px;color:#d0ad70;letter-spacing:.17em}
+#growth-strategy .challenge-copy strong{margin:17px 0 13px;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.05em}
+#growth-strategy .challenge-copy p{max-width:610px;font-size:12px;line-height:1.85;color:#b5b2aa}
+#growth-strategy .challenge-copy p b{color:#dfc89f}
+#growth-strategy .challenge-copy .work-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-bottom:5px;border-bottom:1px solid #a88a56;color:#dfc18a;transition:color .2s,border-color .2s}
+#growth-strategy .challenge-copy .work-link:hover{color:#fff0d2;border-color:#fff0d2}
+@media(max-width:760px){
+ #growth-strategy .challenge-wrap{grid-template-columns:1fr;gap:14px}
+ #growth-strategy .challenge-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px}
+ #growth-strategy .challenge-tab{min-height:45px;padding:10px 11px}
+ #growth-strategy .challenge-copy{min-height:250px;padding:24px}
+}
+@media(prefers-reduced-motion:reduce){#growth-strategy .challenge-tab,#growth-strategy .challenge-tab:after,#growth-strategy .challenge-copy .work-link{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
