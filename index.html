@@ -1866,28 +1866,30 @@ button,a{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){#growth-strategy .challenge-tab,#growth-strategy .challenge-tab:after,#growth-strategy .challenge-copy .work-link{transition:none!important}}
 </style>
-<style id="strategy-tabs-straight-v1">
-/* Keep the challenge choices in one clean vertical line, with consistent full-width rows. */
+<style id="strategy-tabs-straight-v2">
+/* One consistent vertical stack: no staggered final challenge button. */
 #growth-strategy .challenge-tabs{
- display:flex!important;
- flex-direction:column!important;
- flex-wrap:nowrap!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-auto-flow:row!important;
  align-items:stretch!important;
  gap:8px!important;
 }
-#growth-strategy .challenge-tab{
+#growth-strategy .challenge-tabs>.challenge-tab{
  display:flex!important;
+ box-sizing:border-box!important;
  width:100%!important;
  min-width:0!important;
- flex:0 0 auto!important;
+ min-height:50px!important;
+ margin:0!important;
+ flex:none!important;
  justify-content:space-between!important;
  text-align:left!important;
 }
 @media(max-width:760px){
  #growth-strategy .challenge-tabs{
-  display:flex!important;
-  flex-direction:column!important;
-  flex-wrap:nowrap!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
  }
 }
 </style>
