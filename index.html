@@ -2473,6 +2473,7 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
 <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>(function(){var b=document.getElementById('backToTop');if(!b)return;function check(){var atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-180;b.classList.toggle('is-visible',atEnd);}window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check,{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});check();})();</script>
 
+<script>
 /* Direct manipulation: drag the divider anywhere along its height, or tap/drag the full range track. */
 (function(){
  const demo=document.getElementById('compareDemo');
