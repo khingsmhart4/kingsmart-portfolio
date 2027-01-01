@@ -1834,87 +1834,9 @@ button,a{touch-action:manipulation}
  }
 }
 </style>
-<style id="strategy-explorer-premium-v1">
-#growth-strategy .section-head{align-items:end;margin-bottom:30px}
-#growth-strategy .section-head .section-title{max-width:620px;letter-spacing:-.055em}
-#growth-strategy .section-head .section-intro{max-width:390px;font-size:12px;line-height:1.8;color:#a5a39d}
-#growth-strategy .challenge-wrap{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.55fr);gap:26px;align-items:stretch}
-#growth-strategy .challenge-wrap>div:first-child{min-width:0}
-#growth-strategy .challenge-tabs{display:grid;gap:8px;padding:14px;border:1px solid #4a453b;background:linear-gradient(150deg,#191b1e,#101215)}
-#growth-strategy .challenge-tab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 14px;border:1px solid #ffffff12;background:#ffffff04;color:#aaa9a3;text-align:left;font:500 11px var(--mono);letter-spacing:.025em;transition:background .22s,border-color .22s,color .22s,transform .22s}
-#growth-strategy .challenge-tab:after{content:"↗";color:#8e754e;opacity:.65}
-#growth-strategy .challenge-tab:hover{border-color:#8b744d;background:#c5a36a0d;color:#eee9df;transform:translateX(2px)}
-#growth-strategy .challenge-tab[aria-pressed="true"]{border-color:#9b8052;background:linear-gradient(100deg,#c5a36a20,#c5a36a08);color:#e7d3ad;box-shadow:inset 2px 0 #c5a36a}
-#growth-strategy .challenge-copy{position:relative;min-height:300px;padding:clamp(24px,4vw,42px);border:1px solid #4a453b;background:radial-gradient(ellipse at 90% 0%,#c5a36a12,transparent 38%),linear-gradient(145deg,#191b1e,#101215);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-#growth-strategy .challenge-copy:before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,#c5a36a,transparent)}
-#growth-strategy .challenge-copy .eyebrow{color:#c5a36a;letter-spacing:.15em}
-#growth-strategy .challenge-copy strong{display:block;max-width:640px;margin:15px 0 12px;color:#f1eee8;font-size:clamp(25px,3.1vw,39px);line-height:1.12;letter-spacing:-.045em;font-weight:600}
-#growth-strategy .challenge-copy p{max-width:620px;color:#aaa9a3;font-size:12px;line-height:1.85}
-#growth-strategy .challenge-copy p b{color:#d8c6a3;font-weight:600}
-#growth-strategy .challenge-copy .work-link{margin-top:20px;color:#d7b77e}
-@media(max-width:760px){
- #growth-strategy .section-head{align-items:flex-start;gap:14px}
- #growth-strategy .challenge-wrap{grid-template-columns:1fr;gap:14px}
- #growth-strategy .challenge-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px}
- #growth-strategy .challenge-tab{min-height:44px;padding:10px;font-size:9px}
- #growth-strategy .challenge-copy{min-height:260px;padding:24px}
-}
-@media(max-width:420px){#growth-strategy .challenge-tabs{grid-template-columns:1fr 1fr}}
-</style>
-<style id="strategy-explorer-refinement-v2">
-/* Visual refinement only: preserve the existing two-column composition and content. */
-#growth-strategy{position:relative}
-#growth-strategy .section-head{margin-bottom:26px}
-#growth-strategy .section-head .eyebrow{color:#c5a36a;letter-spacing:.15em}
-#growth-strategy .section-head .section-title{max-width:620px;line-height:1.04}
-#growth-strategy .challenge-wrap{grid-template-columns:minmax(220px,.72fr) minmax(0,1.55fr);gap:22px;align-items:stretch}
-#growth-strategy .challenge-tabs{gap:7px;padding:12px;border:1px solid #514939;border-radius:3px;background:linear-gradient(145deg,#191b1e,#111315);box-shadow:0 14px 34px #0002}
-#growth-strategy .challenge-tab{position:relative;min-height:50px;padding:13px 15px;border:1px solid #ffffff12;border-radius:2px;background:#ffffff03;color:#b5b2aa;font-size:10px;letter-spacing:.04em}
-#growth-strategy .challenge-tab:after{font-size:14px;transition:transform .2s,color .2s}
-#growth-strategy .challenge-tab:hover{transform:translateX(3px);border-color:#8b744d;background:#c5a36a0c;color:#f0ece4}
-#growth-strategy .challenge-tab:hover:after{transform:translate(2px,-2px);color:#d8bb83}
-#growth-strategy .challenge-tab[aria-pressed="true"]{border-color:#a58a5a;background:linear-gradient(100deg,#c5a36a20,#c5a36a08);color:#f0dfbd;box-shadow:inset 3px 0 #c5a36a}
-#growth-strategy .challenge-copy{min-height:300px;padding:clamp(25px,3.6vw,40px);border:1px solid #514939;border-radius:3px;background:radial-gradient(ellipse at 92% 4%,#c5a36a15,transparent 40%),linear-gradient(145deg,#1b1d20,#111315);box-shadow:0 14px 34px #0002}
-#growth-strategy .challenge-copy:before{left:25px;right:25px;background:linear-gradient(90deg,transparent,#c5a36a 24%,#c5a36a 76%,transparent)}
-#growth-strategy .challenge-copy .eyebrow{font-size:9px;color:#d0ad70;letter-spacing:.17em}
-#growth-strategy .challenge-copy strong{margin:17px 0 13px;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.05em}
-#growth-strategy .challenge-copy p{max-width:610px;font-size:12px;line-height:1.85;color:#b5b2aa}
-#growth-strategy .challenge-copy p b{color:#dfc89f}
-#growth-strategy .challenge-copy .work-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-bottom:5px;border-bottom:1px solid #a88a56;color:#dfc18a;transition:color .2s,border-color .2s}
-#growth-strategy .challenge-copy .work-link:hover{color:#fff0d2;border-color:#fff0d2}
-@media(max-width:760px){
- #growth-strategy .challenge-wrap{grid-template-columns:1fr;gap:14px}
- #growth-strategy .challenge-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px}
- #growth-strategy .challenge-tab{min-height:45px;padding:10px 11px}
- #growth-strategy .challenge-copy{min-height:250px;padding:24px}
-}
-@media(prefers-reduced-motion:reduce){#growth-strategy .challenge-tab,#growth-strategy .challenge-tab:after,#growth-strategy .challenge-copy .work-link{transition:none!important}}
-</style>
-<style id="strategy-explorer-editorial-polish-v3">
-/* Keep the established two-column alignment; refine only its finish. */
-#growth-strategy{position:relative}
-#growth-strategy .section-head{align-items:end;margin-bottom:28px}
-#growth-strategy .section-head .eyebrow{color:#c9aa70;letter-spacing:.16em}
-#growth-strategy .section-head .section-title{line-height:1.04;letter-spacing:-.055em}
-#growth-strategy .section-head .section-intro{max-width:390px;color:#aaa79f;line-height:1.8}
-#growth-strategy .challenge-wrap{grid-template-columns:minmax(220px,.72fr) minmax(0,1.55fr);gap:22px;align-items:stretch}
-#growth-strategy .challenge-tabs{border-color:#5a4d37;background:linear-gradient(145deg,#1b1d20,#101214);box-shadow:0 16px 38px rgba(0,0,0,.22)}
-#growth-strategy .challenge-tab{min-height:50px;border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.025);transition:background .22s,border-color .22s,color .22s,transform .22s}
-#growth-strategy .challenge-tab:hover{transform:translateX(2px);border-color:#9a8054;background:rgba(197,163,106,.09);color:#f1eee8}
-#growth-strategy .challenge-tab[aria-pressed="true"]{border-color:#b29460;background:linear-gradient(100deg,rgba(197,163,106,.2),rgba(197,163,106,.055));box-shadow:inset 3px 0 #c5a36a;color:#f0dfbd}
-#growth-strategy .challenge-copy{border-color:#5a4d37;background:radial-gradient(ellipse at 90% 0%,rgba(197,163,106,.13),transparent 42%),linear-gradient(145deg,#1b1d20,#101214);box-shadow:0 16px 38px rgba(0,0,0,.22)}
-#growth-strategy .challenge-copy:before{background:linear-gradient(90deg,transparent,#c5a36a 25%,#c5a36a 75%,transparent)}
-#growth-strategy .challenge-copy .eyebrow{color:#d4b579;letter-spacing:.16em}
-#growth-strategy .challenge-copy strong{line-height:1.12;letter-spacing:-.045em}
-#growth-strategy .challenge-copy p{color:#b7b4ac;line-height:1.8}
-#growth-strategy .challenge-copy p b{color:#e0c99f}
-#growth-strategy .challenge-copy .work-link{color:#dfc18a;border-bottom:1px solid #a88a56;padding-bottom:5px}
-@media(max-width:760px){
- #growth-strategy .section-head{align-items:flex-start}
- #growth-strategy .challenge-wrap{grid-template-columns:1fr;gap:14px}
-}
-@media(prefers-reduced-motion:reduce){#growth-strategy .challenge-tab{transition:none!important}}
-</style>
+
+
+
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
