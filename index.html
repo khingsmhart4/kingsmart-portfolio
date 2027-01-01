@@ -1332,6 +1332,15 @@ button,a{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.transformation-principles>div{transition:none}}
 </style>
 
+
+<style id="transformation-anywhere-drag-v1">
+/* Make the complete comparison handle and slider track draggable. */
+#compareDemo .transformation-divider{width:44px;margin-left:-22px;transform:none;pointer-events:auto;cursor:ew-resize;touch-action:none;background:transparent;z-index:6}
+#compareDemo .transformation-divider:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#f0dfb8 10%,#f0dfb8 90%,transparent);box-shadow:0 0 12px #e8d4a488}
+#compareDemo .transformation-divider span{pointer-events:none;left:50%;cursor:ew-resize}
+#compareDemo .compare-range{height:24px;padding:10px 0;box-sizing:content-box;touch-action:none;cursor:ew-resize}
+</style>
+
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="#growth-lab">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
@@ -1887,4 +1896,41 @@ const assistLaunch=document.getElementById('assistLaunch'),assistPanel=document.
 
 <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>(function(){var b=document.getElementById('backToTop');if(!b)return;function check(){var atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-180;b.classList.toggle('is-visible',atEnd);}window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check,{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});check();})();</script>
+
+/* Direct manipulation: drag the divider anywhere along its height, or tap/drag the full range track. */
+(function(){
+ const demo=document.getElementById('compareDemo');
+ const before=document.getElementById('compareBefore');
+ const divider=demo&&demo.querySelector('.transformation-divider');
+ const range=document.getElementById('compareRange');
+ const output=document.getElementById('compareValue');
+ if(!demo||!before||!divider||!range||demo.dataset.anywhereDrag==='ready')return;
+ demo.dataset.anywhereDrag='ready';
+ function setAt(clientX){
+  const rect=demo.getBoundingClientRect();
+  const value=Math.max(0,Math.min(100,Math.round((clientX-rect.left)/rect.width*100)));
+  range.value=String(value);
+  before.style.width=value+'%';
+  divider.style.left=value+'%';
+  output.textContent=value+' / '+(100-value);
+ }
+ let dragging=false;
+ divider.addEventListener('pointerdown',function(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  dragging=true;divider.setPointerCapture(e.pointerId);setAt(e.clientX);e.preventDefault();
+ });
+ divider.addEventListener('pointermove',function(e){if(dragging)setAt(e.clientX)});
+ function stop(){dragging=false}
+ divider.addEventListener('pointerup',stop);
+ divider.addEventListener('pointercancel',stop);
+ range.addEventListener('pointerdown',function(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  const rect=range.getBoundingClientRect();
+  const value=Math.max(0,Math.min(100,Math.round((e.clientX-rect.left)/rect.width*100)));
+  range.value=String(value);
+  range.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+})();
+</script>
+
 </body></html>
