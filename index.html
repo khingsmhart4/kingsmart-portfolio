@@ -1047,6 +1047,44 @@ button,a{touch-action:manipulation}
 }
 
 
+
+/* Mobile-only showreel crop: remove viewport-sized black bands; desktop untouched. */
+@media(max-width:760px){
+  .cinema{
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:16 / 9!important;
+    overflow:hidden!important;
+  }
+  .cinema-content{
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .cinema-stage{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    aspect-ratio:auto!important;
+    margin:0!important;
+  }
+  .cinema-stage video{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+}
+
 /* Always-visible, icon-only audio control; keeps the showreel free of text overlays. */
 .cinema-stage{position:relative!important}
 .video-audio-toggle{position:absolute;z-index:5;right:clamp(14px,2.5vw,30px);bottom:clamp(14px,2.5vw,30px);width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(228,208,165,.75);border-radius:50%;background:rgba(8,9,11,.78);color:#f2dfb5;font-size:19px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
