@@ -2034,6 +2034,39 @@ header #navigation .nav-more-panel a:last-child{border-bottom:0}
 }
 @media(max-width:390px){header .brand-lockup{font-size:12px!important}header .brand-lockup img{width:29px!important;height:27px!important}header #navigation,header #navigation .nav-side{gap:16px!important}}
 </style>
+<style id="true-flanking-header-layout-v3">
+/* Place the two navigation groups horizontally on either side of the centred wordmark. */
+@media(min-width:1100px){
+ header{height:100px!important}
+ header>.container.nav{height:100px!important;position:relative!important;display:block!important}
+ header .brand-lockup{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:12!important}
+ header #navigation{position:absolute!important;left:0!important;right:76px!important;top:0!important;bottom:0!important;height:100px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;justify-content:stretch!important;gap:0!important;padding:0!important;margin:0!important;overflow:visible!important;white-space:nowrap!important}
+ header #navigation .nav-side{display:flex!important;align-items:center!important;min-width:0!important;width:100%!important;gap:clamp(12px,1.25vw,20px)!important}
+ header #navigation .nav-side-left{grid-column:1!important;justify-content:flex-end!important;padding-right:clamp(205px,19vw,270px)!important}
+ header #navigation .nav-side-right{grid-column:2!important;justify-content:flex-start!important;padding-left:clamp(205px,19vw,270px)!important}
+ header #navigation .nav-side>a{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;padding:9px 0!important;font-size:11px!important}
+ header #navigation .nav-side-right .nav-cta{padding:8px 10px!important}
+ header #navigation .nav-more{flex:0 0 auto!important}
+ header #navigation .nav-more-panel{top:calc(100% + 8px)!important}
+ header .nav-theme-toggle{right:0!important;top:50%!important;transform:translateY(-50%)!important}
+}
+@media(min-width:761px) and (max-width:1099px){
+ header{height:112px!important}
+ header>.container.nav{height:112px!important;position:relative!important}
+ header .brand-lockup{top:8px!important}
+ header #navigation{position:absolute!important;left:0!important;right:70px!important;bottom:0!important;height:48px!important;display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:clamp(12px,2vw,22px)!important;padding:0!important;overflow-x:auto!important;white-space:nowrap!important}
+ header #navigation .nav-side{display:contents!important}
+ header #navigation .nav-side>a,header #navigation .nav-more{flex:0 0 auto!important}
+}
+@media(max-width:760px){
+ header{height:116px!important}
+ header>.container.nav{height:116px!important}
+ header #navigation{left:-14px!important;right:-14px!important;bottom:0!important;height:48px!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:18px!important;overflow-x:auto!important;white-space:nowrap!important}
+ header #navigation .nav-side{display:contents!important}
+ header #navigation .nav-side>a,header #navigation .nav-more{flex:0 0 auto!important}
+ header #navigation .nav-side-right .nav-cta{flex:0 0 auto!important}
+}
+</style>
 </head>
 <body>
 <header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><div class="nav-side nav-side-left"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a></div><div class="nav-side nav-side-right"><a href="#team">Our team</a><a href="growth-lab.html">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></div></nav></div></header>
