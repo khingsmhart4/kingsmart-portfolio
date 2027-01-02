@@ -1993,9 +1993,50 @@ header #navigation .nav-more-panel a:last-child{border-bottom:0}
 }
 @media(max-width:390px){header .brand-lockup{font-size:12px;gap:4px}header .brand-lockup img{width:29px;height:27px}header #navigation{gap:17px}}
 </style>
+<style id="true-split-header-v3">
+/* Two real navigation groups flank the exact horizontal centre of the brand. */
+@media(min-width:761px){
+ header{height:94px!important}
+ header>.container.nav{height:94px!important;position:relative!important;display:block!important;padding:0!important}
+ header .brand-lockup{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:8!important;white-space:nowrap}
+ header .nav-theme-toggle{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;z-index:9!important}
+ header .menu{display:none!important}
+ header #navigation{position:absolute!important;inset:0 78px 0 0!important;height:94px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;white-space:nowrap!important}
+ header #navigation .nav-side{display:flex!important;align-items:center!important;gap:clamp(12px,1.55vw,23px)!important;min-width:0!important}
+ header #navigation .nav-side-left{justify-content:flex-start!important}
+ header #navigation .nav-side-right{justify-content:flex-end!important}
+ header #navigation .nav-side>a{display:inline-flex!important;align-items:center!important;padding:10px 0!important;border:0!important;font-size:11px!important}
+ header #navigation .nav-side-right .nav-cta{padding:9px 11px!important;border:1px solid #806b48!important}
+ header #navigation .nav-more{position:relative!important;display:block!important;padding:0!important;border:0!important}
+ header #navigation .nav-more>summary{padding:10px 0!important;font:inherit!important;color:#c5c5c4!important;cursor:pointer}
+ header #navigation .nav-more>summary:after{content:"⌄";margin-left:6px;color:var(--gold)}
+ header #navigation .nav-more-panel{position:absolute!important;top:100%!important;right:0!important;z-index:30!important;min-width:220px!important;display:none!important;flex-direction:column!important;gap:0!important;padding:9px 15px!important;border:1px solid #4a4030!important;background:#101216!important;box-shadow:0 18px 45px #0009!important}
+ header #navigation .nav-more[open] .nav-more-panel{display:flex!important}
+ header #navigation .nav-more-panel a{padding:10px 2px!important;border-bottom:1px solid #ffffff12!important}
+ header #navigation .nav-more-panel a:last-child{border-bottom:0!important}
+}
+@media(max-width:760px){
+ header{height:116px!important}
+ header>.container.nav{width:calc(100% - 28px)!important;height:100%!important;position:relative!important;display:block!important;padding:0!important}
+ header .brand-lockup{position:absolute!important;left:50%!important;top:9px!important;transform:translateX(-50%)!important;z-index:8!important;white-space:nowrap;font-size:14px!important}
+ header .brand-lockup img{width:34px!important;height:30px!important}
+ header .nav-theme-toggle{position:absolute!important;right:0!important;top:8px!important;transform:none!important;z-index:9!important;min-width:38px}
+ header .nav-theme-toggle .theme-toggle-label{display:none!important}
+ header .menu{display:none!important}
+ header #navigation{position:absolute!important;left:-14px!important;right:-14px!important;bottom:0!important;height:48px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:20px!important;padding:0 15px!important;margin:0!important;overflow-x:auto!important;overflow-y:visible!important;white-space:nowrap!important;scrollbar-width:none;background:transparent!important;border-top:1px solid #ffffff0d!important;box-shadow:none!important}
+ header #navigation::-webkit-scrollbar{display:none}
+ header #navigation .nav-side{display:flex!important;align-items:center!important;gap:20px!important;flex:0 0 auto!important}
+ header #navigation .nav-side>a{display:inline-flex!important;flex:0 0 auto!important;padding:12px 0!important;border:0!important;font-size:11px!important}
+ header #navigation .nav-side-right .nav-cta{padding:8px 10px!important;border:1px solid #806b48!important}
+ header #navigation .nav-more{flex:0 0 auto!important}
+ header #navigation .nav-more>summary{padding:12px 0!important}
+ header #navigation .nav-more-panel{position:fixed!important;top:116px!important;right:14px!important;max-height:calc(100dvh - 132px)!important;overflow:auto!important;z-index:40!important}
+}
+@media(max-width:390px){header .brand-lockup{font-size:12px!important}header .brand-lockup img{width:29px!important;height:27px!important}header #navigation,header #navigation .nav-side{gap:16px!important}}
+</style>
 </head>
 <body>
-<header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a><a href="#team">Our team</a><a href="growth-lab.html">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></nav></div></header>
+<header><div class="container nav"><a class="brand brand-lockup" href="#top" aria-label="Kings Digital Agency home"><img src="assets/kings-digital-agency-mark.svg" alt="" width="46" height="38"><span>KINGS <b>DIGITAL AGENCY</b><small>®</small></span></a><button class="menu" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">☰</button><button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">LIGHT MODE</span></button><nav id="navigation" aria-label="Main navigation"><div class="nav-side nav-side-left"><a href="#expertise">Expertise</a><a href="#live-work">Storefronts</a><a href="#casework">Case studies</a></div><div class="nav-side nav-side-right"><a href="#team">Our team</a><a href="growth-lab.html">Growth Lab</a><details class="nav-more"><summary>Explore</summary><div class="nav-more-panel"><a href="#industries">Industries</a><a href="#testimonials">Testimonials</a><a href="#approach">Approach</a><a href="#partnership">Partnership</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="transformation-journal.html#transformations">Transformation framework</a><a href="transformation-journal.html#insights">The growth journal</a></div></details><a class="nav-cta" href="contact.html">Start a conversation ↗</a></div></nav></div></header>
 <main id="top">
 <section class="cinema" aria-labelledby="cinema-title"><div class="cinema-grid"></div><div class="cinema-content"><div class="cinema-kicker">KINGS DIGITAL AGENCY® — DIGITAL COMMERCE / SHOWREEL</div><h1 id="cinema-title">Beyond the <em>storefront.</em></h1><p class="cinema-sub">We bring design, discoverability and digital growth together to create ecommerce experiences built to move businesses forward.</p><div class="cinema-stage" id="cinemaStage"><video id="agencyShowreel" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/kings-digital-agency-poster.svg" aria-label="Kings Digital Agency cinematic team and brand showreel"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JmrDTZ1DdWELRBUVMddIGlRPHe/08c252ca-ffe1-4eee-ab9d-505393b01027.mp4" type="video/mp4">Your browser does not support HTML video.</video><div class="video-controls" aria-label="Video controls"><button class="video-skip" id="videoBack" type="button" aria-label="Rewind 10 seconds">↶ <span>10s</span></button><button class="video-audio-toggle" id="videoAudioToggle" type="button" aria-label="Mute video" aria-pressed="true"><span aria-hidden="true">🔊</span></button><button class="video-skip" id="videoForward" type="button" aria-label="Forward 10 seconds"><span>10s</span> ↷</button></div></div><div class="cinema-progress"><span></span></div><div class="cinema-controls"><a class="button" href="#live-work">Explore the work ↓</a><button class="video-sound" id="soundToggle" type="button" aria-pressed="false">SOUND: ON</button></div><div class="hero-meta" style="justify-content:center;margin-top:28px"><span>DESIGN</span><span>DISCOVERABILITY</span><span>GROWTH</span></div></div></section>
 <div class="marquee"><div class="container marquee-row"><div class="marquee-label">PLATFORMS & ECOSYSTEMS</div><div class="platforms"><span>SHOPIFY</span><span>WOOCOMMERCE</span><span>WIX</span><span>KLAVIYO</span><span>GOOGLE</span><span>AI SEARCH</span></div></div></div>
